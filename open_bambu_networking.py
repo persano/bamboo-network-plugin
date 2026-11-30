@@ -5,7 +5,7 @@
 # name = "Open Bamboo Networking"
 # description = "Open source networking plugin for Bambu Lab printers. Enables cloud printing without developer mode, remote camera liveview over the internet, and instant AMS slot synchronization."
 # author = "persano"
-# version = "0.2.67"
+# version = "0.2.68"
 # ///
 """Open Bamboo Networking Plugin for OrcaSlicer.
 
@@ -623,16 +623,23 @@ def last_fetch_status():
     return {"fetch_state": state, "fetch_text": text[:400]}
 
 def read_log_level():
-    """log_level from obn.conf; returns a note when the plugin audit denies it."""
+    """log_level from obn.conf.
+
+    Read through the native library only: stock OrcaSlicer's plugin audit
+    denies Python open() of conf-keyword paths before any allow-list (our
+    exact-name obn.conf exemption ships only with this plugin's own slicer
+    builds), so a plain open() shows every stock user "slicer denied access".
+    """
     try:
-        with open(os.path.join(_config_dir(), "obn.conf"), "r",
-                  encoding="utf-8", errors="replace") as f:
-            for line in f:
-                line = line.split("#", 1)[0].strip()
-                if line.startswith("log_level"):
-                    return line.split("=", 1)[-1].strip() if "=" in line else ""
-    except Exception:
-        return "unknown (slicer denied access)"
+        data = native_read_file(os.path.join(_config_dir(), "obn.conf"))
+    except FileNotFoundError:
+        return "not set (library default)"
+    if data is None:
+        return "unknown (read failed)"
+    for line in data.decode("utf-8", errors="replace").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line.startswith("log_level"):
+            return line.split("=", 1)[-1].strip() if "=" in line else ""
     return "not set (library default)"
 
 def plugin_version():
@@ -1023,14 +1030,14 @@ def do_export_report():
                 if data is not None:
                     z.writestr(name, data)
                     added.append(name)
-            # obn.conf is exempt from the audit keyword rule (exact-name
-            # exemption in the slicer), so a plain Python read is allowed.
-            try:
-                with open(os.path.join(cfg, "obn.conf"), "rb") as f:
-                    z.writestr("obn.conf", f.read())
+            # Native read: stock builds' audit denies Python open() of
+            # conf-keyword paths (the exact-name exemption is fork-only), and
+            # silently dropping obn.conf would gut the report (issue #17 class).
+            data = _native_read_or_none(os.path.join(cfg, "obn.conf"),
+                                        max_bytes=1048576)
+            if data is not None:
+                z.writestr("obn.conf", data)
                 added.append("obn.conf")
-            except Exception:
-                pass
             try:
                 z.writestr("status.json",
                            json.dumps(get_status_dict(), indent=2, default=str))
