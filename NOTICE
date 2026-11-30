@@ -22,6 +22,11 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/open-bamboo-networking @ 4212b9a (2026-11-29, tag v2.5.15:
+  stage-3 job correlation (PR #11): matched terminals carry
+  error_code 0 and quiescent true after the P1S fw 01.10.00.18
+  end-G-code verification, plus the ClusterM v2.4.0 sync with the
+  print_route delivery table for ABI 02.09.02),
   persano/open-bamboo-networking @ 508e510 (2026-11-25, tag v2.5.14:
   legacy-shaped amsDetailMapping on cloud prints, amsMapping2 hole
   sentinel {255,255} instead of the external-spool {255,0}, and UTF-8 /

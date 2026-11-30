@@ -1,6 +1,19 @@
 # Changelog
 All notable changes to Open Bamboo Networking are documented in this file.
 
+## 0.2.67 - 2026-11-29
+
+### Added
+- Stage-3 job correlation (PR #11): queue API job ids correlate against printer frame evidence while the job owns the device print lane. Matched terminals report the printer's native `task_id` as `job_id` with `correlation:"matched"`; unverified evidence never guesses an id and external jobs keep the stage-2 shape.
+- `quiescent:true` on matched `completed` terminals, verified on P1S firmware `01.10.00.18` (2026-11-26 print: the `FINISH` push follows the file's `M400` motion barriers and `EXECUTABLE_BLOCK_END`, `mc_percent:100` and `print_type:"idle"` arrive in the same frame, no `RUNNING` regression). `failed` and `cancelled` stay `false` and never authorize automatic continuation. A1 quiescence pending its supervised test.
+
+### Changed
+- Synced bundled library fork: persano/open-bamboo-networking `4212b9a` (tag `v2.5.15`) on top of the 0.2.66 pin `508e510`. Libraries rebuilt `4212b9a` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- First bundle of the ClusterM v2.4.0 sync: `start_print` and `start_local_print_with_record` now pick their delivery attempts from the explicit `print_route` table (LAN step first when Studio's `PrintParams::comments` report no blocking condition, then cloud fallback, refusal when no route applies), mirroring Studio's own `PrintJob.cpp` fallback. The bundled four series keep their existing route behaviour for unchanged comments and `cloud_print` mode; the sync also brings the ABI 02.09.02 route documentation and its `print_route` test suite (unix CI).
+
+### Fixed
+- Matched `completed` terminals carry an explicit `error_code:0`; `failed` and `cancelled` keep `null` because the firmware reports no native numeric code.
+
 ## 0.2.66 - 2026-11-25
 
 ### Changed
