@@ -22,6 +22,10 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/open-bamboo-networking @ f5c9361 (2026-11-30, tag v2.5.16:
+  ClusterM v2.4.1 sync: slim_cloud option, TUTK server readiness
+  refactor (prepare reply or fresh enable flip), upgrade-family
+  signing, issue #23 S3 registration merged upstream),
   persano/open-bamboo-networking @ 4212b9a (2026-11-29, tag v2.5.15:
   stage-3 job correlation (PR #11): matched terminals carry
   error_code 0 and quiescent true after the P1S fw 01.10.00.18

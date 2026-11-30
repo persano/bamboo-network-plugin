@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to Open Bamboo Networking are documented in this file.
 
+## 0.2.69 - 2026-11-30
+
+### Changed
+- Synced bundled library fork: persano/open-bamboo-networking `f5c9361` (tag `v2.5.16`) on top of the 0.2.68 pin `4212b9a`. Libraries rebuilt `f5c9361` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- First bundle of the ClusterM v2.4.1 sync: the `slim_cloud` config option (LAN prints can stop after the FTPS copy so the full model never reaches Bambu), the TUTK server readiness refactor (the camera URL handoff waits for this call's prepare reply or a fresh `tutk_server` enable flip, never a stale one), and the upgrade-family signing hardening (firmware flashing is privileged).
+
 ## 0.2.68 - 2026-11-30
 
 ### Changed
