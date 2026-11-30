@@ -1,3 +1,12 @@
+## 0.2.68 - 2026-11-30
+
+### Changed
+- Wheels rebuilt from the same bundled library pin `4212b9a` (tag `v2.5.15`); no native binary changed.
+
+### Fixed
+- The Print Readiness log level no longer reports `unknown (slicer denied access)` on stock OrcaSlicer: `obn.conf` is now read through the native library's file reader (`obn_read_text_file`), which runs outside the slicer's Python plugin audit that hard-denies `open()` of conf-keyword paths on builds without this plugin's own exact-name `obn.conf` exemption. Display only, the configured level itself never changed and printing was never affected.
+- Export Report for GitHub no longer silently drops `obn.conf` on those builds for the same reason, so bug reports carry the config again.
+
 ## 0.2.67 - 2026-11-29
 
 ### Added
