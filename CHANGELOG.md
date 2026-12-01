@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to Open Bamboo Networking are documented in this file.
 
+## 0.2.70 - 2026-12-01
+
+### Changed
+- Synced bundled library fork: persano/open-bamboo-networking `59d75ef` (tag `v2.5.17`) on top of the 0.2.69 pin `f5c9361`. Libraries rebuilt `59d75ef` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+
+### Fixed
+- Startup UI freeze (GitHub issue #35): `CloudSession::start` now hands the cloud MQTT connection (DNS lookup, TCP, TLS) to a worker thread and returns immediately, so resolving the broker hostname no longer blocks the slicer UI thread for seconds at startup. `stop` waits for any in-flight connect before disconnecting, and a start/stop/start sequence never lets a stale worker publish an old client.
+- The mosquitto MQTT client now neutralises `SIGPIPE` when the host left it at `SIG_DFL`, closing a crash path where a write to a broker or printer socket that vanished under us could kill the host process on macOS (found by the macOS CI agent test after the async-start change).
+
 ## 0.2.69 - 2026-11-30
 
 ### Changed

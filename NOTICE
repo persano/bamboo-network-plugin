@@ -22,6 +22,11 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/open-bamboo-networking @ 59d75ef (2026-12-01, tag v2.5.17:
+  async CloudSession::start so cloud DNS/TCP/TLS resolution no longer
+  blocks the slicer UI thread at startup (GitHub issue #35), plus a
+  shared obn::os::ignore_sigpipe_if_default for mosquitto writes so a
+  broker or printer reset cannot SIGPIPE the host process on macOS),
   persano/open-bamboo-networking @ f5c9361 (2026-11-30, tag v2.5.16:
   ClusterM v2.4.1 sync: slim_cloud option, TUTK server readiness
   refactor (prepare reply or fresh enable flip), upgrade-family
