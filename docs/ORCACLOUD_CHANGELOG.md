@@ -1,3 +1,8 @@
+## 0.2.71 - 2026-12-01
+
+### Fixed
+- Plugin paths now resolve from the data_dir of the instance that loaded the plugin instead of hardcoding `%APPDATA%\OrcaSlicer`: Export Report tails the running instance's `obn.log` (on portable and `--data-dir` installs it used to read the default instance's stale log, issue #32), the installer deploys the networking library into that instance's `plugins` folder where `BBLNetworkPlugin::initialize` binds it, and `obn.conf` / certificate status read and write that instance's own files.
+
 ## 0.2.70 - 2026-12-01
 
 ### Changed
