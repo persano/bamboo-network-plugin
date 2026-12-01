@@ -5,7 +5,7 @@
 # name = "Open Bamboo Networking"
 # description = "Open source networking plugin for Bambu Lab printers. Enables cloud printing without developer mode, remote camera liveview over the internet, and instant AMS slot synchronization."
 # author = "persano"
-# version = "0.2.70"
+# version = "0.2.71"
 # ///
 """Open Bamboo Networking Plugin for OrcaSlicer.
 
@@ -83,25 +83,56 @@ def get_lib_prefix_suffix():
     else:
         return "libbambu_networking", ".so"
 
-def get_primary_plugin_dir():
-    appdata = os.environ.get("APPDATA", "")
+def _data_dir_from(start_dir):
+    """data_dir owning start_dir when it sits under an `orca_plugins` folder, else "".
+
+    OrcaSlicer scans <data_dir>/orca_plugins for Python plugins (PluginLoader),
+    so the first `orca_plugins` ancestor of a loaded plugin file is the
+    data_dir of the instance that loaded it. Pure string walk: no filesystem
+    access, nothing for the slicer's plugin audit to deny.
+    """
+    path = start_dir
+    while True:
+        if os.path.basename(path) == "orca_plugins":
+            return os.path.dirname(path)
+        parent = os.path.dirname(path)
+        if parent == path:
+            return ""
+        path = parent
+
+def get_data_dir():
+    """The data_dir of the instance that loaded this package.
+
+    The native library keeps obn.conf/obn.log/slicer_cert.pem in <data_dir>
+    and BBLNetworkPlugin::initialize binds the networking DLL from
+    <data_dir>/plugins, so every path this module derives must start from the
+    running instance's data_dir. Hardcoding %APPDATA%\\OrcaSlicer made Export
+    Report tail the default instance's stale obn.log on portable/--data-dir
+    installs (issue #32) and the installer deploy into the wrong instance's
+    plugins folder. Falls back to the default instance folder when the package
+    was not loaded from orca_plugins (dev runs)."""
+    found = _data_dir_from(os.path.dirname(os.path.abspath(__file__)))
+    if found:
+        return found
     if sys.platform.startswith("win"):
-        return os.path.join(appdata, "OrcaSlicer", "plugins")
-    elif sys.platform == "darwin":
-        return os.path.expanduser("~/Library/Application Support/OrcaSlicer/plugins")
-    else:
-        # Flatpak forces XDG_CONFIG_HOME to ~/.var/app/<app-id>/config, which is
-        # the only directory the slicer reads; expanduser would point at the
-        # host ~/.config that OrcaSlicer never sees. Same probe the native
-        # library uses for reported_version (config.cpp).
-        xdg = os.environ.get("XDG_CONFIG_HOME", "")
-        root = xdg if xdg else os.path.expanduser("~/.config")
-        return os.path.join(root, "OrcaSlicer", "plugins")
+        return os.path.join(os.environ.get("APPDATA", ""), "OrcaSlicer")
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Library/Application Support/OrcaSlicer")
+    # Flatpak forces XDG_CONFIG_HOME to ~/.var/app/<app-id>/config, which is
+    # the only directory the slicer reads; expanduser would point at the
+    # host ~/.config that OrcaSlicer never sees. Same probe the native
+    # library uses for reported_version (config.cpp).
+    xdg = os.environ.get("XDG_CONFIG_HOME", "")
+    root = xdg if xdg else os.path.expanduser("~/.config")
+    return os.path.join(root, "OrcaSlicer")
+
+def get_primary_plugin_dir():
+    return os.path.join(get_data_dir(), "plugins")
 
 def get_all_plugin_dirs():
     """Returns all directories OrcaSlicer checks for networking libraries.
-    Includes the primary AppData plugin folder and, for portable or custom builds,
-    the executable directory and its resources/plugins folder.
+    Includes the running instance's data_dir plugin folder and, for portable
+    or custom builds, the executable directory and its resources/plugins folder.
     """
     dirs = []
     primary = get_primary_plugin_dir()
