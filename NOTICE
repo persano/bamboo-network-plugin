@@ -1,6 +1,11 @@
 open-bambu-networking-plugin
 Copyright (C) 2026 persano
 
+persano's Bamboo Network Plugin is an unofficial fork of the upstream project
+below. It is not affiliated with, endorsed by or supported by the upstream
+author. Report every problem with this plugin or its bundled libraries at
+https://github.com/persano/open-bambu-networking-plugin/issues, not upstream.
+
 This repository's installer (open_bambu_networking.py, tools/, docs) is
 licensed under GNU GPL v3 (see LICENSE).
 

@@ -2,14 +2,14 @@
 # requires-python = ">=3.12"
 #
 # [tool.orcaslicer.plugin]
-# name = "Open Bamboo Networking"
+# name = "persano's Bamboo Network Plugin"
 # description = "Open source networking plugin for Bambu Lab printers. Enables cloud printing without developer mode, remote camera liveview over the internet, and instant AMS slot synchronization."
 # author = "persano"
 # version = "0.2.71"
 # ///
-"""Open Bamboo Networking Plugin for OrcaSlicer.
+"""persano's Bamboo Network Plugin for OrcaSlicer.
 
-Installer and manager for the Open Bamboo Networking library
+Installer and manager for persano's Bamboo Network Plugin library
 (`bambu_networking.dll` / `libbambu_networking.so`). The native library is an
 AGPL-3.0 work built mostly from ClusterM/open-bamboo-networking, with patches
 in persano/open-bamboo-networking (cloud printing with Developer Mode OFF,
@@ -420,7 +420,7 @@ def config_warning(conf):
         if wanted == LEGACY_SERIES:
             return (
                 f"OrcaSlicer is set to the legacy network plug-in "
-                f"({conf['network_plugin_version']}), so no Open Bamboo library loads. "
+                f"({conf['network_plugin_version']}), so no Bamboo Network library loads. "
                 "Open Preferences > Online, set \"Network plug-in version\" to the "
                 "02.08.xx (Latest) entry, then restart OrcaSlicer."
             )
@@ -605,7 +605,7 @@ def cert_chain_status():
         info["cert_error"] = str(e)
         return info
     if pem_bytes is None:
-        info["cert_error"] = "unknown (Open Bamboo library too old to read the certificate)"
+        info["cert_error"] = "unknown (Bamboo Network library too old to read the certificate)"
         return info
     info["cert_exists"] = True
     pem = pem_bytes.decode("ascii", errors="replace")
@@ -966,8 +966,8 @@ def ensure_obn_conf():
         if not os.path.exists(conf_path):
             with open(conf_path, "w", encoding="utf-8") as f:
                 f.write(
-                    "# Open Bamboo Networking configuration\n"
-                    "# Written by the Open Bamboo plugin installer. Add your own\n"
+                    "# Bamboo Network configuration\n"
+                    "# Written by the Bamboo Network Plugin installer. Add your own\n"
                     "# keys below (log_to_file, log_level, ...); see the README.\n"
                     "\n" + block_header
                 )
@@ -1037,7 +1037,7 @@ def do_export_report():
             break
     zip_path = os.path.join(dest_dir, "open-bamboo-report-%s.zip" % stamp)
     readme = (
-        "Open Bamboo diagnostic report\n"
+        "Bamboo Network diagnostic report\n"
         "=============================\n\n"
         "Attach this whole zip to a GitHub issue:\n"
         "https://github.com/persano/open-bambu-networking-plugin/issues\n\n"
@@ -1107,8 +1107,8 @@ def ensure_log_to_file():
     conf_path = os.path.join(os.path.dirname(get_primary_plugin_dir()), "obn.conf")
     key_re = re.compile(r"^\s*log_to_file\s*=")
     header = (
-        "# Open Bamboo Networking configuration\n"
-        "# Written by the Open Bamboo plugin installer. Add your own\n"
+        "# Bamboo Network configuration\n"
+        "# Written by the Bamboo Network Plugin installer. Add your own\n"
         "# keys below (log_to_file, log_level, ...); see the README.\n"
         "\n"
     )
@@ -1218,7 +1218,7 @@ def do_install():
 
     bundled = get_bundled_plugin_path()
     if not os.path.exists(bundled):
-        return False, f"Bundled Open Bamboo library not found at: {bundled}"
+        return False, f"Bundled Bamboo Network library not found at: {bundled}"
 
     series_warning = bundled_series_warning()
     if series_warning:
@@ -1392,7 +1392,7 @@ def do_install():
             f"release does not ship: the {INSTALL_SERIES} build was installed under "
             f"that name and reports {host_series}.99 so the slicer binds it. If a "
             "future official build still fails to detect it, it changed the plug-in "
-            "ABI: update Open Bamboo."
+            "ABI: update Bamboo Network."
         )
     else:
         write_override_version("")
@@ -1405,7 +1405,7 @@ def do_install():
         failed_dirs = sorted({t if t in plugin_dirs else os.path.dirname(t) for t, _ in failures})
         detail = "; ".join(f"{t}: {e}" for t, e in failures[:2])
         return True, (
-            f"Open Bamboo library installed to {len(installed_targets)} location(s), "
+            f"Bamboo Network library installed to {len(installed_targets)} location(s), "
             f"but not to {', '.join(failed_dirs)} ({detail}). Restart OrcaSlicer; if the "
             + ("library is not picked up, start OrcaSlicer as administrator and install again."
                if sys.platform.startswith("win")
@@ -1414,7 +1414,7 @@ def do_install():
         )
 
     return True, (
-        "Open Bamboo library installed successfully "
+        "Bamboo Network library installed successfully "
         f"({', '.join(SUPPORTED_SERIES)} series files). Please restart OrcaSlicer."
         + cleanup_note + conf_note + obn_note + log_note + client_note + adapt_note + cam_note
     )
@@ -1470,7 +1470,7 @@ def do_uninstall():
     if not removed:
         return False, "No active library files found to remove."
 
-    return True, "Open Bamboo library removed successfully! Please restart OrcaSlicer."
+    return True, "Bamboo Network library removed successfully! Please restart OrcaSlicer."
 
 def do_restore_stock():
     cleanup_old_files()
@@ -1578,7 +1578,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
     """Main interactive page capability providing tab UI and management dashboard."""
 
     def get_name(self):
-        return "Open Bamboo"
+        return "Bamboo Network"
 
     def get_icon(self):
         plugin_root = os.path.dirname(os.path.abspath(__file__))
@@ -1601,7 +1601,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
             reply["success"] = success
             reply["message"] = msg
             try:
-                orca.host.ui.message(msg, "Open Bamboo Networking", buttons="ok", icon="info" if success else "error")
+                orca.host.ui.message(msg, "persano's Bamboo Network Plugin", buttons="ok", icon="info" if success else "error")
             except Exception:
                 pass
         elif action == "uninstall":
@@ -1609,7 +1609,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
             reply["success"] = success
             reply["message"] = msg
             try:
-                orca.host.ui.message(msg, "Open Bamboo Networking", buttons="ok", icon="info" if success else "error")
+                orca.host.ui.message(msg, "persano's Bamboo Network Plugin", buttons="ok", icon="info" if success else "error")
             except Exception:
                 pass
         elif action == "restore_stock":
@@ -1617,7 +1617,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
             reply["success"] = success
             reply["message"] = msg
             try:
-                orca.host.ui.message(msg, "Open Bamboo Networking", buttons="ok", icon="info" if success else "error")
+                orca.host.ui.message(msg, "persano's Bamboo Network Plugin", buttons="ok", icon="info" if success else "error")
             except Exception:
                 pass
         elif action == "export_report":
@@ -1625,7 +1625,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
             reply["success"] = success
             reply["message"] = msg
             try:
-                orca.host.ui.message(msg, "Open Bamboo Networking", buttons="ok", icon="info" if success else "error")
+                orca.host.ui.message(msg, "persano's Bamboo Network Plugin", buttons="ok", icon="info" if success else "error")
             except Exception:
                 pass
         elif action == "get_status":
@@ -1675,7 +1675,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Bamboo Networking</title>
+<title>persano's Bamboo Network Plugin</title>
 <script>
 (function() {{
   if (window.orca) return;
@@ -1952,7 +1952,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
   <div class="header">
     <div class="header-logo">🐼</div>
     <div class="header-title">
-      <h1>Open Bamboo Networking <span id="statusBadge" class="badge badge-inactive">Loading...</span></h1>
+      <h1>persano's Bamboo Network Plugin <span id="statusBadge" class="badge badge-inactive">Loading...</span></h1>
       <p>Open Source Networking Plugin for Bambu Lab Printers</p>
     </div>
   </div>
@@ -1987,7 +1987,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
         <span>🔍</span> <span>Check Status</span>
       </button>
       <button class="btn btn-primary" onclick="sendAction('install')">
-        <span>🚀</span> <span>Install / Update Open Bamboo Library</span>
+        <span>🚀</span> <span>Install / Update Bamboo Network Library</span>
       </button>
       <button class="btn btn-secondary" id="btnRestoreStock" onclick="sendAction('restore_stock')">
         <span>🔄</span> <span>Restore Stock Backup</span>
@@ -2061,7 +2061,7 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
   <div class="card">
     <h3>🚀 Quick Start Guide</h3>
     <ol class="steps">
-      <li>Click <strong>Install / Update Open Bamboo Library</strong> above.</li>
+      <li>Click <strong>Install / Update Bamboo Network Library</strong> above.</li>
       <li><strong>Restart OrcaSlicer</strong> completely so the native engine binds the library.</li>
       <li>Sign in to your Bambu Cloud account: click the <strong>Home icon on the left sidebar</strong> of OrcaSlicer and log in there (there is no separate top-bar login button). All printers will appear in the Device tab with live camera feeds and instant cloud printing!</li>
     </ol>
@@ -2126,8 +2126,8 @@ class OpenBambuPage(orca.pages.PagesPluginCapabilityBase):
 
     if (s.is_open_bamboo) {{
       badge.className = "badge badge-success";
-      badge.textContent = "Active (Open Bamboo)";
-      statusText.innerHTML = "<span style='color:#66bb6a; font-weight:600;'>Open Bamboo Library Active & Ready (" + s.target_size_kb + " KB)</span>";
+      badge.textContent = "Active (Bamboo Network)";
+      statusText.innerHTML = "<span style='color:#66bb6a; font-weight:600;'>Bamboo Network Library Active & Ready (" + s.target_size_kb + " KB)</span>";
       targetSize.textContent = s.target_size_kb + " KB";
     }} else if (s.target_exists) {{
       badge.className = "badge badge-warning";
@@ -2251,12 +2251,12 @@ class OpenBambuScript(orca.script.ScriptPluginCapabilityBase):
     """Headless script capability for batch or scripted installation."""
 
     def get_name(self):
-        return "Open Bamboo Installer"
+        return "Bamboo Network Installer"
 
     def execute(self):
         success, msg = do_install()
         try:
-            orca.host.ui.message(msg, "Open Bamboo Networking", buttons="ok", icon="info" if success else "error")
+            orca.host.ui.message(msg, "persano's Bamboo Network Plugin", buttons="ok", icon="info" if success else "error")
         except Exception:
             pass
 

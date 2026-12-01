@@ -1,5 +1,5 @@
 # Changelog
-All notable changes to Open Bamboo Networking are documented in this file.
+All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
 ## 0.2.71 - 2026-12-01
 
