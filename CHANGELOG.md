@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.74 - 2026-12-02
+
+### Added
+- The queue `job` object in `snapshot.get` and in `job.state` events now carries optional display-only `layer_num` and `total_layer_num`, read from the printer's own status frames and `null` until the printer reports them. They never drive state, submission or completion logic.
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `40bdaf2` (tag `v0.2.74`) on top of the 0.2.73 pin, on all six platforms and four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+
+### Fixed
+- The vendor client auth secret is no longer embedded in the native libraries. It now comes from the build-time `OBN_CLIENT_AUTH_SECRET` or the runtime `client_auth_secret.txt`, so no shipped binary carries it.
+
 ## 0.2.73 - 2026-12-01
 
 ### Changed
