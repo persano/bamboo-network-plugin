@@ -27,6 +27,12 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/open-bamboo-networking @ 3e23cc6 (2026-12-01, tag v0.2.72:
+  rename release - the fork now publishes as persano's Bamboo Network
+  Plugin, and its own version line starts here, so no version can be
+  read as an upstream release; also finishes the rename in the packaged
+  readme, both installers, the downloads page and the network plugin
+  description the slicer shows),
   persano/open-bamboo-networking @ 59d75ef (2026-12-01, tag v2.5.17:
   async CloudSession::start so cloud DNS/TCP/TLS resolution no longer
   blocks the slicer UI thread at startup (GitHub issue #35), plus a
