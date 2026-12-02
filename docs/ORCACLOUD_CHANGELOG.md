@@ -1,3 +1,8 @@
+## 0.2.75 - 2026-12-02
+
+### Added
+- Installing into protected folders no longer needs restarting OrcaSlicer as administrator. When a copy is refused for lack of rights (for example into `C:\Program Files\OrcaSlicer`), the installer retries just those files in one elevated helper process, so the user sees a single UAC prompt instead. Declining the prompt falls back to the previous message with the reason added, and non-Windows platforms are unchanged (PR #38 by yzheka, with review fixes).
+
 ## 0.2.74 - 2026-12-02
 
 ### Added
