@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.73 - 2026-12-01
+
+### Changed
+- Both GitHub repositories are renamed. The library fork is `persano/bamboo-network` (was `persano/open-bamboo-networking`) and this distribution repository is `persano/bamboo-network-plugin` (was `persano/open-bambu-networking-plugin`). GitHub redirects the old URLs, so already published links keep working. Every reference in this repository, in the library fork and in the OrcaSlicer fork was rewritten, including the `NOTICE` and the issue links the plugin shows.
+- The `NOTICE`, the script header and the issue links shipped inside every wheel and in the plugin zip now carry the new repository names.
+
+### Fixed
+- The README release badge was stale at 0.2.58. It now names the release.
+- The Hub description told people to attach `open-bambu-networking.log`, a name that never existed. It now says `obn.log`.
+- The wheel build is byte-reproducible now. `tools/build_release.py` gives every wheel member a fixed timestamp instead of the current time, so rebuilding the same source produces identical `.whl` bytes.
+
 ## 0.2.72 - 2026-12-01
 
 ### Changed
