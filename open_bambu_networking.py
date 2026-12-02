@@ -1213,6 +1213,131 @@ def ensure_conf_fixes_notes():
         _NATIVE_CLIENT_NOTES.get((packed >> 16) & 0xFF, ""),
     )
 
+def is_permission_error(err):
+    """True when a copy failed because the folder needs administrator rights."""
+    if isinstance(err, PermissionError):
+        return True
+    if getattr(err, "winerror", None) == 5 or getattr(err, "errno", None) == 13:
+        return True
+    text = str(err)
+    return ("Access is denied" in text or "Permission denied" in text
+            or "WinError 5" in text or "not writable by OrcaSlicer" in text)
+
+def is_windows_admin():
+    if not sys.platform.startswith("win"):
+        return False
+    try:
+        import ctypes
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+def _ps_quote(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+def elevated_copy(pairs, timeout_s=180):
+    """Copy (src, dst) pairs in one elevated PowerShell process on Windows.
+
+    Shows a single UAC prompt instead of asking the user to restart OrcaSlicer as
+    administrator. Mirrors safe_copy(): keeps a one-time .bak of the old file and,
+    when the target is locked, renames it aside to *.old[.N] (cleaned up by
+    cleanup_old_files on the next install) before copying.
+    Returns (copied_targets, error_message_or_None).
+    """
+    if not pairs or not sys.platform.startswith("win"):
+        return [], "nothing to elevate"
+    import base64
+    import ctypes
+    from ctypes import wintypes
+
+    encoded = base64.b64encode(_elevated_copy_script(pairs).encode("utf-16-le")).decode("ascii")
+    params = ("-NoProfile -NonInteractive -ExecutionPolicy Bypass "
+              f"-WindowStyle Hidden -EncodedCommand {encoded}")
+    powershell = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"),
+                              "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+    return _run_elevated(powershell, params, pairs, timeout_s)
+
+def _elevated_copy_script(pairs):
+    lines = ["$ErrorActionPreference = 'Stop'", "$failed = 0"]
+    for src, dst in pairs:
+        s, d = _ps_quote(src), _ps_quote(dst)
+        lines.append(
+            "try {"
+            f" $s = {s}; $d = {d};"
+            " if ((Test-Path -LiteralPath $d) -and -not (Test-Path -LiteralPath ($d + '.bak'))) {"
+            "  Copy-Item -LiteralPath $d -Destination ($d + '.bak') -Force };"
+            " try { Copy-Item -LiteralPath $s -Destination $d -Force }"
+            " catch {"
+            "  $o = $d + '.old'; $n = 1;"
+            "  while (Test-Path -LiteralPath $o) { $o = $d + '.old.' + $n; $n++ };"
+            "  Move-Item -LiteralPath $d -Destination $o -Force;"
+            "  try { Copy-Item -LiteralPath $s -Destination $d -Force }"
+            "  catch { Move-Item -LiteralPath $o -Destination $d -Force; throw } }"
+            "} catch { $failed++ }"
+        )
+    lines.append("exit $failed")
+    return "\n".join(lines)
+
+def _run_elevated(exe, params, pairs, timeout_s):
+    import ctypes
+    from ctypes import wintypes
+
+    class SHELLEXECUTEINFOW(ctypes.Structure):
+        _fields_ = [
+            ("cbSize", wintypes.DWORD), ("fMask", ctypes.c_ulong), ("hwnd", wintypes.HWND),
+            ("lpVerb", wintypes.LPCWSTR), ("lpFile", wintypes.LPCWSTR),
+            ("lpParameters", wintypes.LPCWSTR), ("lpDirectory", wintypes.LPCWSTR),
+            ("nShow", ctypes.c_int), ("hInstApp", wintypes.HINSTANCE),
+            ("lpIDList", ctypes.c_void_p), ("lpClass", wintypes.LPCWSTR),
+            ("hkeyClass", wintypes.HKEY), ("dwHotKey", wintypes.DWORD),
+            ("hIconOrMonitor", wintypes.HANDLE), ("hProcess", wintypes.HANDLE),
+        ]
+
+    SEE_MASK_NOCLOSEPROCESS = 0x00000040
+    SEE_MASK_NOASYNC = 0x00000100
+    SW_HIDE = 0
+    ERROR_CANCELLED = 1223
+    WAIT_TIMEOUT = 0x00000102
+
+    info = SHELLEXECUTEINFOW()
+    info.cbSize = ctypes.sizeof(info)
+    info.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC
+    info.lpVerb = "runas"
+    info.lpFile = exe
+    info.lpParameters = params
+    info.nShow = SW_HIDE
+
+    shell32 = ctypes.WinDLL("shell32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    shell32.ShellExecuteExW.argtypes = [ctypes.POINTER(SHELLEXECUTEINFOW)]
+    shell32.ShellExecuteExW.restype = wintypes.BOOL
+    kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    kernel32.WaitForSingleObject.restype = wintypes.DWORD
+    kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel32.GetExitCodeProcess.restype = wintypes.BOOL
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+    if not shell32.ShellExecuteExW(ctypes.byref(info)):
+        err = ctypes.get_last_error()
+        if err == ERROR_CANCELLED:
+            return [], "the administrator prompt was declined"
+        return [], f"could not start the elevated copy (Win32 error {err})"
+    if not info.hProcess:
+        return [], "the elevated copy did not report a process"
+    try:
+        if kernel32.WaitForSingleObject(info.hProcess, int(timeout_s * 1000)) == WAIT_TIMEOUT:
+            return [], "the elevated copy did not finish in time"
+        code = wintypes.DWORD(0)
+        kernel32.GetExitCodeProcess(info.hProcess, ctypes.byref(code))
+    finally:
+        kernel32.CloseHandle(info.hProcess)
+
+    copied = [dst for src, dst in pairs
+              if os.path.exists(dst) and get_file_hash(dst) == get_file_hash(src)]
+    if code.value != 0 or len(copied) != len(pairs):
+        return copied, f"{len(pairs) - len(copied)} file(s) could not be copied with administrator rights"
+    return copied, None
+
 def do_install():
     cleanup_old_files()
 
@@ -1241,6 +1366,7 @@ def do_install():
     installed_targets = []
     conflicting_removed = []
     failures = []
+    elevate_pairs = []  # (src, dst) refused for lack of rights, retried with one UAC prompt
     cam_registered = False
     plugin_dirs = get_all_plugin_dirs()
 
@@ -1315,6 +1441,8 @@ def do_install():
                 installed_targets.append(t)
             except Exception as e:
                 failures.append((t, str(e)))
+                if is_permission_error(e):
+                    elevate_pairs.append((src, t))
 
         # OrcaSlicer resolves the library by series, so a leftover 02.08.02 build is never the
         # one that binds - it only keeps the configured version pointed at a series the slicer
@@ -1341,14 +1469,33 @@ def do_install():
         for name in get_sidecar_names():
             try:
                 install_sidecar(name, pdir)
-            except Exception:
-                pass
+            except Exception as e:
+                side_src = bundled_sidecar_path(name)
+                if is_permission_error(e) and os.path.exists(side_src):
+                    elevate_pairs.append((side_src, os.path.join(pdir, name)))
 
         # Registration is stateful, so it runs even when install_sidecar
         # skipped an identical copy: an older install copied the DLL and
         # never registered it (issue #8).
         if register_bambu_source(pdir):
             cam_registered = True
+
+    # Folders such as C:\Program Files\OrcaSlicer need administrator rights. Instead of
+    # asking the user to restart OrcaSlicer as administrator, copy just the refused files
+    # in one elevated helper process (a single UAC prompt).
+    elevate_note = ""
+    if elevate_pairs and sys.platform.startswith("win") and not is_windows_admin():
+        copied, elevate_error = elevated_copy(elevate_pairs)
+        if copied:
+            copied_set = set(copied)
+            installed_targets.extend(t for t in copied if t not in installed_targets)
+            failures = [(t, e) for t, e in failures if t not in copied_set]
+            for pdir in {os.path.dirname(t) for t in copied}:
+                if register_bambu_source(pdir):
+                    cam_registered = True
+            elevate_note = f" Updated {len(copied)} file(s) in protected folders with administrator rights."
+        if elevate_error:
+            elevate_note += f" Administrator copy: {elevate_error}."
 
     if not installed_targets:
         detail = "; ".join(f"{t}: {e}" for t, e in failures[:3]) or "unknown error"
@@ -1410,13 +1557,13 @@ def do_install():
             + ("library is not picked up, start OrcaSlicer as administrator and install again."
                if sys.platform.startswith("win")
                else "the library is not picked up, check the folder permissions and install again.")
-            + cleanup_note + conf_note + obn_note + log_note + client_note + adapt_note + cam_note
+            + cleanup_note + conf_note + obn_note + log_note + client_note + adapt_note + cam_note + elevate_note
         )
 
     return True, (
         "Bamboo Network library installed successfully "
         f"({', '.join(SUPPORTED_SERIES)} series files). Please restart OrcaSlicer."
-        + cleanup_note + conf_note + obn_note + log_note + client_note + adapt_note + cam_note
+        + cleanup_note + conf_note + obn_note + log_note + client_note + adapt_note + cam_note + elevate_note
     )
 
 def do_uninstall():
