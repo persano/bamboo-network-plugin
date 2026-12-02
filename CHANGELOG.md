@@ -4,9 +4,9 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.72 - 2026-12-01
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `3e23cc6` (tag `v0.2.72`) on top of the 0.2.71 pin `59d75ef`. Libraries rebuilt `3e23cc6` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `3e23cc6` (tag `v0.2.72`) on top of the 0.2.71 pin `59d75ef`. Libraries rebuilt `3e23cc6` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - The plugin and its bundled library are now called persano's Bamboo Network Plugin, and the tab is `Bamboo Network`. Nothing on the Hub listing, in the tab or in a log can be mistaken for ClusterM/open-bamboo-networking. The native log banner reads `Loaded persano's Bamboo Network plugin, version <version>, ABI <abi>`, so a log says whose build it came from (ClusterM's issue #40, OrcaSlicer/OrcaSlicer#18081).
-- The Hub listing, the README, both repository descriptions, the downloads page, the installer output and the `NOTICE` shipped in every wheel and zip now say this is an unofficial fork of ClusterM/open-bamboo-networking, not affiliated with, endorsed by or supported by the upstream author, and that every problem belongs on https://github.com/persano/open-bambu-networking-plugin/issues. Issues are enabled on the library fork too.
+- The Hub listing, the README, both repository descriptions, the downloads page, the installer output and the `NOTICE` shipped in every wheel and zip now say this is an unofficial fork of ClusterM/open-bamboo-networking, not affiliated with, endorsed by or supported by the upstream author, and that every problem belongs on https://github.com/persano/bamboo-network-plugin/issues. Issues are enabled on the library fork too.
 - The library releases under its own version line, aligned with the plugin release that bundles it: `v2.5.17` became `v0.2.72`, so no version can be read as an upstream release.
 - The release package text is renamed with everything else: the generated `obn.conf` header comment, `readme.txt`, the downloads page and the `network_plugins.json` description the slicer reads for the bundled library. Both installers and the downloads page point at this fork and name upstream as not the maintainer of this build.
 
@@ -18,7 +18,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.70 - 2026-12-01
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `59d75ef` (tag `v2.5.17`) on top of the 0.2.69 pin `f5c9361`. Libraries rebuilt `59d75ef` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `59d75ef` (tag `v2.5.17`) on top of the 0.2.69 pin `f5c9361`. Libraries rebuilt `59d75ef` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Startup UI freeze (GitHub issue #35): `CloudSession::start` now hands the cloud MQTT connection (DNS lookup, TCP, TLS) to a worker thread and returns immediately, so resolving the broker hostname no longer blocks the slicer UI thread for seconds at startup. `stop` waits for any in-flight connect before disconnecting, and a start/stop/start sequence never lets a stale worker publish an old client.
@@ -27,7 +27,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.69 - 2026-11-30
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `f5c9361` (tag `v2.5.16`) on top of the 0.2.68 pin `4212b9a`. Libraries rebuilt `f5c9361` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `f5c9361` (tag `v2.5.16`) on top of the 0.2.68 pin `4212b9a`. Libraries rebuilt `f5c9361` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - First bundle of the ClusterM v2.4.1 sync: the `slim_cloud` config option (LAN prints can stop after the FTPS copy so the full model never reaches Bambu), the TUTK server readiness refactor (the camera URL handoff waits for this call's prepare reply or a fresh `tutk_server` enable flip, never a stale one), and the upgrade-family signing hardening (firmware flashing is privileged).
 
 ## 0.2.68 - 2026-11-30
@@ -46,7 +46,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - `quiescent:true` on matched `completed` terminals, verified on P1S firmware `01.10.00.18` (2026-11-26 print: the `FINISH` push follows the file's `M400` motion barriers and `EXECUTABLE_BLOCK_END`, `mc_percent:100` and `print_type:"idle"` arrive in the same frame, no `RUNNING` regression). `failed` and `cancelled` stay `false` and never authorize automatic continuation. A1 quiescence pending its supervised test.
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `4212b9a` (tag `v2.5.15`) on top of the 0.2.66 pin `508e510`. Libraries rebuilt `4212b9a` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `4212b9a` (tag `v2.5.15`) on top of the 0.2.66 pin `508e510`. Libraries rebuilt `4212b9a` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - First bundle of the ClusterM v2.4.0 sync: `start_print` and `start_local_print_with_record` now pick their delivery attempts from the explicit `print_route` table (LAN step first when Studio's `PrintParams::comments` report no blocking condition, then cloud fallback, refusal when no route applies), mirroring Studio's own `PrintJob.cpp` fallback. The bundled four series keep their existing route behaviour for unchanged comments and `cloud_print` mode; the sync also brings the ABI 02.09.02 route documentation and its `print_route` test suite (unix CI).
 
 ### Fixed
@@ -55,7 +55,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.66 - 2026-11-25
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `508e510` (tag `v2.5.14`) on top of the 0.2.65 pin `b3f388e`. Libraries rebuilt `508e510` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `508e510` (tag `v2.5.14`) on top of the 0.2.65 pin `b3f388e`. Libraries rebuilt `508e510` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Cloud prints now send a real `amsDetailMapping` instead of `[]`: `build_print_params` populates `ams_mapping_info` from the submit materials in the stock `get_ams_mapping_result` shape, one element per project filament, holes as `{"ams":-1,...}` without `sourceColor`, `filamentId` carrying the profile id and colors without the leading `#`.
@@ -68,13 +68,13 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - `supply: "none"` is now supported instead of rejected (PR #10): a user-confirmed "no automatic filament loading" mode. The library certifies container integrity only: the materials array must be empty, `bed_leveling`, `flow_calibration` and `timelapse` must be false, and the 3MF archive must parse and carry the exact `Metadata/plate_<N>.gcode` entry the printer itself extracts (CRC-32 verified). The plate's G-code content is never scanned, it stays the submitter's responsibility. Still capability-gated: printers that do not advertise the capability get `not_supported` before dispatch.
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `b3f388e` (tag `v2.5.13`) on top of the 0.2.64 pin `abb8a72`. Libraries rebuilt `b3f388e` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `b3f388e` (tag `v2.5.13`) on top of the 0.2.64 pin `abb8a72`. Libraries rebuilt `b3f388e` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - The `flag3` bit 16 log line no longer claims the printer "advertises new authorization-control system": both slicers decode that bit as the A/P-series multi-color external change assist, which says nothing about firmware security (ClusterM/open-bamboo-networking#162). The behavior behind it, the unsigned send warning and the proactive signing-material check, is unchanged.
 
 ## 0.2.64 - 2026-11-24
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `abb8a72` (tag `v2.5.12`) on top of the 0.2.63 pin `dee3382`. Libraries rebuilt `abb8a72` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `abb8a72` (tag `v2.5.12`) on top of the 0.2.63 pin `dee3382`. Libraries rebuilt `abb8a72` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - Merged upstream ClusterM master `9805810..16592dd` into the fork: the trailing-sibling signing rework (siblings are built inside `build_command_dump`, a payload-supplied top-level `header` is dropped instead of re-emitted, PR #117), `obn.env` looked up from the library's own install directory instead of a guessed slicer path, and the installer picking Orca's plug-in series by its version. The fork keeps the flag3 bit16 latch upstream dropped: the signed-print warning and the proactive app-cert fetch depend on it.
 
 ### Fixed
@@ -86,7 +86,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - Stage-3 command API: capability-gated `command.submit`, `command.get` and `job.get`, advertised as `command_protocol_revision = "stage3-draft-1"` with `command_kinds = ["print", "pause", "resume", "stop"]`, a `submission` block (durable at-most-once dispatch, `scope`, `receipt_retention`, `max_retained_keys` 4096 as the authoritative per-account capacity, `max_pending_per_device = 1`), per-printer `command_support`, and per-device print lanes that persist `may_have_been_sent` before any SDK call so an uncertain submit keeps its lane until frame evidence resolves it. `skip_objects` and `supply:"none"` reject `not_supported` before dispatch (PR #9).
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `dee3382` (tag `v2.5.11`) on top of the 0.2.62 pin `0057124`. Libraries rebuilt `dee3382` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `dee3382` (tag `v2.5.11`) on top of the 0.2.62 pin `0057124`. Libraries rebuilt `dee3382` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - `limits.max_command_receipts_per_client` stays advertised for backward compatibility and is now documented as legacy only, with `submission.max_retained_keys` as the authoritative per-account durable capacity (PR #7 review).
 - Release and build workflows retry transient runner network failures on every `./configure` step (3 attempts, 20s apart); the OrcaCloud publish curl retries connection resets.
 
@@ -96,7 +96,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.62 - 2026-11-23
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `0057124` (tag `v2.5.10`) on top of the 0.2.61 pin `0799bd8`. Libraries rebuilt `0057124` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `0057124` (tag `v2.5.10`) on top of the 0.2.61 pin `0799bd8`. Libraries rebuilt `0057124` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - The certificate revocation skip shipped in 0.2.61 never actually compiled in: the guard tested `CURLSSLOPT_NO_REVOCATION`, a macro that does not exist in curl's headers (the real one is `CURLSSLOPT_NO_REVOKE`), so the preprocessor dropped it and every Windows cloud call still aborted on the unreachable CRL. The guard now uses the real macro and keeps certificate chain and hostname verification on; `CURLOPT_ERRORBUFFER` captures the schannel error detail so any remaining TLS failure is visible in `obn.log` (issues #26, #27).
@@ -107,7 +107,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - Stage 3 queue groundwork, no commands enabled yet: command contract documents (`docs/queue-api-v1-stage3/`) and durable per-account command receipt store, append-only JSON Lines with cross-process atomic reservation, torn-line recovery, 4096 key capacity and crash-safe compaction, with `receipt_store` test (PR #7, PR #8).
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `0799bd8` (tag `v2.5.9`) on top 0.2.60 pin `aef3256`. Libraries rebuilt `0799bd8` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00). Includes ClusterM master sync through `9805810` (#150, #152, #154 follow-up, #157 follow-ups, #163).
+- Synced bundled library fork: persano/bamboo-network `0799bd8` (tag `v2.5.9`) on top 0.2.60 pin `aef3256`. Libraries rebuilt `0799bd8` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00). Includes ClusterM master sync through `9805810` (#150, #152, #154 follow-up, #157 follow-ups, #163).
 
 ### Fixed
 - Windows HTTPS no longer aborts the TLS handshake when the certificate revocation lookup (CRL/OCSP) is unreachable: plugin skips only that online check (`CURLSSLOPT_NO_REVOCATION`), certificate chain and hostname verification stay on. Fixes `SSL connect error` on every cloud API call and unusable login (issues #26, #27).
@@ -115,7 +115,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.60 - 2026-11-21
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `aef3256` (tag `v2.5.8`) on top of the 0.2.59 pin `3777112`. Libraries rebuilt `aef3256` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `aef3256` (tag `v2.5.8`) on top of the 0.2.59 pin `3777112`. Libraries rebuilt `aef3256` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Hybrid cloud prints now register the main .3mf on S3 and PATCH that `https://` URL over the initial `ftp://` one, matching stock: the cloud dispatches the last registered URL and X1C firmware on 1.08.02 silently ignores a bare `ftp://` dispatch, which queued the task and never started the print (issue #23).
@@ -124,7 +124,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.59 - 2026-11-21
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `3777112` (tag `v2.5.7`) on top of the 0.2.58 pin `0c4b24d`. Libraries rebuilt `3777112` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `3777112` (tag `v2.5.7`) on top of the 0.2.58 pin `0c4b24d`. Libraries rebuilt `3777112` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - An expired `slicer_crl.pem` no longer leaves the plugin stuck without credentials: the library now detects the expired CRL and re-fetches the shared credentials instead of reinstalling the same stale chain on every tick, so printers that check the CRL's `nextUpdate` accept the app certificate again (issue #23).
@@ -132,7 +132,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.58 - 2026-11-20
 
 ### Changed
-- Synced bundled library fork: persano/open-bamboo-networking `0c4b24d` (tag `v2.5.6`) on top of 0.2.57 pin `713cd6f`. Libraries rebuilt from `0c4b24d` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced bundled library fork: persano/bamboo-network `0c4b24d` (tag `v2.5.6`) on top of 0.2.57 pin `713cd6f`. Libraries rebuilt from `0c4b24d` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Print Readiness card now says exactly where to leave the legacy network plug-in: Preferences > Online > Network plug-in version > 02.08.xx (Latest), then restart. The old text suggested an install, which never re-points a legacy pin, so the library stayed unloaded (hub report 2026-11-20).
@@ -145,7 +145,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - The bundled native library now exposes the stage 1+2 queue integration API from issues #13 and #16: `obn_queue_call_v1` / `obn_queue_free_v1` with capability discovery, read-only multi-printer snapshots and polled events. No plugin UI uses it yet; it is the contract third-party queue plugins resolve on the already loaded library.
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `713cd6f` (tag `v2.5.5`) on top of the 0.2.56 pin `e4a683d`. Libraries rebuilt from `713cd6f` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `713cd6f` (tag `v2.5.5`) on top of the 0.2.56 pin `e4a683d`. Libraries rebuilt from `713cd6f` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - The Open Bamboo tab no longer risks killing the OrcaSlicer process on audit-strict builds (flatpak): reads of `OrcaSlicer.conf`, `slicer_cert.pem` and `obn.log` now go through the native library's `obn_read_text_file` export instead of Python `open()`, which the slicer's plugin audit hard-denies for those paths. When the bundled library predates the export, the config read falls back to the proven-safe Python path and the certificate/log fields degrade to `unknown` / no log instead of failing (issue #17).
@@ -153,7 +153,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.56 - 2026-11-19
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `e4a683d` (tag `v2.5.4`) on top of the 0.2.55 pin `f6ff897`. Libraries rebuilt from `e4a683d` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `e4a683d` (tag `v2.5.4`) on top of the 0.2.55 pin `f6ff897`. Libraries rebuilt from `e4a683d` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Cloud print submit works on every region again: the `mytask_pop` proof of possession header now defaults on everywhere, so `/my/task` no longer rejects print submissions.
@@ -173,7 +173,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.54 - 2026-11-18
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `f6ff897` (tag `v2.5.3`) on top of the 0.2.53 pin `b037335`. Libraries rebuilt from `f6ff897` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `f6ff897` (tag `v2.5.3`) on top of the 0.2.53 pin `b037335`. Libraries rebuilt from `f6ff897` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Send to print on secured printers no longer dies with `err_code 84033547`: a slicer certificate file holding only the leaf certificate used to install as SUCCESS while the printer could not build the chain to its root, so every signed print command was rejected. The plugin now refuses to install a short chain, re fetches the shared credentials instead, and never stores a short fetch response, so the printer ends up with the full three certificate chain.
@@ -181,7 +181,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.53 - 2026-11-17
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `b037335` (tag `v2.5.2`) on top of the 0.2.52 pin `f95ddbb`. Libraries rebuilt from `b037335` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `b037335` (tag `v2.5.2`) on top of the 0.2.52 pin `f95ddbb`. Libraries rebuilt from `b037335` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - The cover thumbnail now shows from the first status frame of a print, on every printer: the cover URL learned on the first identity push is carried on every partial `push_status` frame instead of waiting for the next full identity push, which arrives on the printer's 5 minute cadence and never goes out while a short print is still running.
@@ -189,7 +189,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.52 - 2026-11-17
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `f95ddbb` (tag `v2.5.1`) on top of the 0.2.51 pin `4fd3031`. Libraries rebuilt from `f95ddbb` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `f95ddbb` (tag `v2.5.1`) on top of the 0.2.51 pin `4fd3031`. Libraries rebuilt from `f95ddbb` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - The cover thumbnail now shows during an active LAN print: the device panel reads `push_status.print.thumbnail_url` while a print runs, the plugin never set it, and the panel fell back to the static SD-card placeholder. The plugin injects its local cover URL into the rewritten print frames instead.
@@ -199,7 +199,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.51 - 2026-11-15
 
 ### Changed
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `4fd3031` (tag `v2.5.0`) cherry-picks ClusterM PR #150, PR #157, PR #147 and PR #152 (7 commits on top of the 0.2.50 pin `d28d0d8`). Libraries rebuilt from `4fd3031` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `4fd3031` (tag `v2.5.0`) cherry-picks ClusterM PR #150, PR #157, PR #147 and PR #152 (7 commits on top of the 0.2.50 pin `d28d0d8`). Libraries rebuilt from `4fd3031` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - Wrong LAN access code reported the way Studio expects (ClusterM/open-bamboo-networking#150 by yuyichao): a failed local connection now reports MQTT CONNACK codes 4 and 5 as message "5", the only value Studio treats as a wrong access code, so it forgets the saved code and asks again instead of retrying the wrong code forever.
@@ -210,7 +210,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.50 - 2026-11-14
 
 ### Changed
-- Synced the bundled library with the fork: persano/open-bamboo-networking `d28d0d8` (tag `v2.4.0`) on top of the 0.2.49 pin `21e0483`. Libraries rebuilt from `d28d0d8` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with the fork: persano/bamboo-network `d28d0d8` (tag `v2.4.0`) on top of the 0.2.49 pin `21e0483`. Libraries rebuilt from `d28d0d8` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 
 ### Fixed
 - The `obn.decode` log line now names `err_code` 84033544 (print command rejected at file verification: wrong md5, plaintext `url` instead of `url_enc`, or reused `sequence_id`) and `err_code` 84033547 (the printer could not build a certificate path for the installed app cert chain, so it refuses signed commands) instead of printing `(unknown)`. 84033547 is the code an A1 mini on firmware 01.09.00.00 reports when the cloud task and S3 upload succeed but the printer rejects the signed start command.
@@ -222,7 +222,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - TLS handshake smoke test `tests/tls_handshake_test.cpp` (CTest name `tls_handshake`): three in-process TLS 1.3 handshakes plus a ping/pong exchange over a BIO pair, run on every CI platform so an OpenSSL miscompile fails the build instead of crashing OrcaSlicer at cloud login.
 
 ### Changed
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `21e0483` merges ClusterM master `77de55a` "Refactor synthetic subtask management to use a vector for history tracking" and PR #154 "Fix cloud message dispatch after callback registration changes" (2 commits on top of the 0.2.48 pin `e7db84b`). Libraries rebuilt from `21e0483` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `21e0483` merges ClusterM master `77de55a` "Refactor synthetic subtask management to use a vector for history tracking" and PR #154 "Fix cloud message dispatch after callback registration changes" (2 commits on top of the 0.2.48 pin `e7db84b`). Libraries rebuilt from `21e0483` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
 - Repo-side: the installer's status-page sign-in step now names the Home icon in OrcaSlicer's left sidebar, and the OrcaCloud FAQ gained an entry for "MQTT Command verification failed" (HMS 0500-0500-0001-0007).
 
 ### Fixed
@@ -232,8 +232,8 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.48 - 2026-11-08
 
 ### Added
-- New Windows arm64 build: `bin/win_arm64/` with the same four series as the other platforms (default 02.08.04, 02.09.01, 02.08.01, 02.03.00), built from persano/open-bamboo-networking `9c5dbbb` by the fork's Build workflow on `windows-11-arm`, plus `open_bambu_networking_win_arm64.whl`.
-- New macOS Intel (x86_64) build: `bin/macos_x64/`, same four series, from persano/open-bamboo-networking `e7db84b` (same source as `9c5dbbb`, workflow-only change) on `macos-latest-large` - the previously commented-out Intel job in the fork's Build workflow is enabled and wired into the package job - plus `open_bambu_networking_macosx_x86_64.whl`. Fixes "No plugin package is available for this operating system" on Windows on ARM and Intel Macs.
+- New Windows arm64 build: `bin/win_arm64/` with the same four series as the other platforms (default 02.08.04, 02.09.01, 02.08.01, 02.03.00), built from persano/bamboo-network `9c5dbbb` by the fork's Build workflow on `windows-11-arm`, plus `open_bambu_networking_win_arm64.whl`.
+- New macOS Intel (x86_64) build: `bin/macos_x64/`, same four series, from persano/bamboo-network `e7db84b` (same source as `9c5dbbb`, workflow-only change) on `macos-latest-large` - the previously commented-out Intel job in the fork's Build workflow is enabled and wired into the package job - plus `open_bambu_networking_macosx_x86_64.whl`. Fixes "No plugin package is available for this operating system" on Windows on ARM and Intel Macs.
 
 ### Changed
 - The installer picks the bundled library by os/arch (`get_platform_bin_dir()`: win/macos/linux x arm64/x64) instead of hardcoding `win_x64` and `macos_arm64`.
@@ -241,7 +241,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.47 - 2026-11-08
 
 ### Added
-- New Linux arm64 (aarch64) build: `bin/linux_arm64/` with the same four series as the other platforms (default 02.08.04, 02.09.01, 02.08.01, 02.03.00), built from persano/open-bamboo-networking `9c5dbbb` by the fork's Build workflow on `ubuntu-24.04-arm`, plus `open_bambu_networking_linux_arm64.whl`. Fixes "No plugin package is available for this operating system" on Linux arm64 hosts (e.g. Qualcomm Snapdragon laptops).
+- New Linux arm64 (aarch64) build: `bin/linux_arm64/` with the same four series as the other platforms (default 02.08.04, 02.09.01, 02.08.01, 02.03.00), built from persano/bamboo-network `9c5dbbb` by the fork's Build workflow on `ubuntu-24.04-arm`, plus `open_bambu_networking_linux_arm64.whl`. Fixes "No plugin package is available for this operating system" on Linux arm64 hosts (e.g. Qualcomm Snapdragon laptops).
 
 ### Changed
 - The installer picks the bundled library by `platform.machine()` instead of assuming every Linux is x64, and the status page reports the real architecture (`arm64` / `x86_64` / `x86`) instead of `x64`/`x86` from pointer size.
@@ -253,7 +253,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 
 ### Changed
 - The adaptive rename for a future host series now hands the newest shipped build (02.09.01) instead of the 02.08.04 default, since the ABI only grows.
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `9c5dbbb` merges ClusterM master `95d42f8` "Support for ABI v02.09.01" (1 commit on top of the 0.2.45 pin `32e31a3`). Libraries rebuilt from `9c5dbbb` on all three platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00). What reaches users:
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `9c5dbbb` merges ClusterM master `95d42f8` "Support for ABI v02.09.01" (1 commit on top of the 0.2.45 pin `32e31a3`). Libraries rebuilt from `9c5dbbb` on all three platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00). What reaches users:
   - `bambu_network_get_minors_decisions` and `bambu_network_get_child_registration_key` implemented against stock `02.09.01.54` behaviour (minors gate, `−61` / `−62` error codes), and the 14 `bambu_network_*_print_queue_*` stubs exported wherever stock exports them (ClusterM `95d42f8`). The default 02.08.04 build gains the print-queue stubs too; OrcaSlicer never calls them.
   - New ABI snapshot `tools/abi_snapshot/v02.09.01` and tests (`minors_test`, `print_queue_stub_test`).
 - Repo-side: the fork's baltobu cross-check caution block in `research/08.16-errors.md` was kept through the merge, upstream's `−61/−62` versioned-additions line adopted.
@@ -264,7 +264,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - New optional `cloud_print = cloud_for_makerworld_only` mode from ClusterM upstream (`8c2385a`): the library reads the sliced file and decides per print. A project carrying a MakerWorld model id (`DesignModelId`) is sent through the cloud like `cloud_only`, so MakerWorld records the print and the designer gets the credit and can be rated; anything else — your own models, test versions — prints like `lan_only` and leaves no cloud print history. The default stays `cloud_only`, existing modes are untouched, and the installer never rewrites an explicit `cloud_print` value: set it in `obn.conf` yourself to opt in.
 
 ### Changed
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `32e31a3` merges ClusterM master `3c66359` (3 commits on top of the 0.2.44 pin `c5f1592`). Libraries rebuilt from `32e31a3` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `32e31a3` merges ClusterM master `3c66359` (3 commits on top of the 0.2.44 pin `c5f1592`). Libraries rebuilt from `32e31a3` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
   - the `cloud_for_makerworld_only` mode above, with its config documentation in the shipped `obn.conf` template.
   - 3MF model metadata handling extracted into `model_metadata.cpp` with a new unit-test suite (ClusterM `8c2385a`); research corpus and documentation typo/format fixes (ClusterM `01c36df`, `3c66359`).
 - Repo-side: the fork's baltobu cross-check blocks and the `update_cert` README note were kept through the merge, upstream's fixed section anchors adopted.
@@ -272,7 +272,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.44 - 2026-11-02
 
 ### Changed
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `c5f1592` merges ClusterM master `707d3b4` (6 commits on top of the 0.2.43 pin `b14f880`). Libraries rebuilt from `c5f1592` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `c5f1592` merges ClusterM master `707d3b4` (6 commits on top of the 0.2.43 pin `b14f880`). Libraries rebuilt from `c5f1592` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
   - **Covers for prints started on the printer's screen or over LAN**: cover fetching matches the uploaded 3MF's model file by its title and takes the print cover from the 3MF (ClusterM #138, #140, `e51e6c0`, `707d3b4`).
   - **SSDP start failure leaves no stale state**: a worker-thread creation failure now cleans up `start()` state instead of wedging discovery (ClusterM #143 `0330c88`).
   - Research corpus refreshed (ClusterM `082a81e`).
@@ -284,7 +284,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.43 - 2026-10-26
 
 ### Changed
-- Synced the bundled library with ClusterM upstream: persano/open-bamboo-networking `b14f880` merges ClusterM master `e972aac` (23 commits on top of the 0.2.42 pin `85c2b52`). Libraries rebuilt from `b14f880` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
+- Synced the bundled library with ClusterM upstream: persano/bamboo-network `b14f880` merges ClusterM master `e972aac` (23 commits on top of the 0.2.42 pin `85c2b52`). Libraries rebuilt from `b14f880` on all three platforms, all three series (default 02.08.04, 02.08.01, 02.03.00). What reaches users:
   - **SD card prints on secured printers**: `bambu_network_start_sdcard_print` now sends the project file `url` built from `dst_file`, so the firmware's file verify (`err_code 84033544`) gets the `url_enc` the signing path produces instead of a project file without url (ClusterM `160b667`).
   - **SSDP shutdown race**: `Discovery::stop()` joins its listener thread before returning (ClusterM #132), so closing discovery no longer races the thread.
   - **Cover fetch errors are specific**: `tunnel_upload` reports the underlying `LIST_INFO` (ClusterM #127) and `SUB_FILE` (ClusterM #136) failures in the cover fetch error instead of a bare failure, and keeps the best-ranked thumbnail from `SUB_FILE` (ClusterM #128).
@@ -296,17 +296,17 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.42 - 2026-10-22
 
 ### Fixed
-- Fixed prints failing with HTTP 403 and the "Network Plug-in Restriction" dialog on OrcaSlicer builds whose config is pinned to network plug-in series 02.03.00 (report from an H2C on Windows 11, OrcaSlicer 2.5.0-alpha build `3880f2c5`): OrcaSlicer binds only the file for its configured series, so it loaded the official stock `bambu_networking_02.03.00.dll` and never the Open Bamboo library. That is why every cloud print got 403, LAN and Developer mode showed as unavailable, no `obn.log` was ever created, and the stock library crashed the app three times with an access violation. The plugin now ships a real 02.03.00 series library built from the same source: with `OBN_VERSION=02.03.00.99` the `dev_model` bind parameter and the post-02.03 `PrintParams` fields compile out behind their `#if ABI_VERSION >=` guards, which is exactly the `NetworkAbi::V0203` layout and signature OrcaSlicer dispatches for that series. It installs as `bambu_networking_02.03.00.*` next to the other two, so a 02.03.00-pinned config binds the Open Bamboo library with no config edit. The adaptive rename deliberately stays off that series: it can only reuse the current build for series that add fields, and 02.03.00 removes them. Libraries rebuilt from open-bamboo-networking `85c2b52` on all three platforms.
+- Fixed prints failing with HTTP 403 and the "Network Plug-in Restriction" dialog on OrcaSlicer builds whose config is pinned to network plug-in series 02.03.00 (report from an H2C on Windows 11, OrcaSlicer 2.5.0-alpha build `3880f2c5`): OrcaSlicer binds only the file for its configured series, so it loaded the official stock `bambu_networking_02.03.00.dll` and never the Open Bamboo library. That is why every cloud print got 403, LAN and Developer mode showed as unavailable, no `obn.log` was ever created, and the stock library crashed the app three times with an access violation. The plugin now ships a real 02.03.00 series library built from the same source: with `OBN_VERSION=02.03.00.99` the `dev_model` bind parameter and the post-02.03 `PrintParams` fields compile out behind their `#if ABI_VERSION >=` guards, which is exactly the `NetworkAbi::V0203` layout and signature OrcaSlicer dispatches for that series. It installs as `bambu_networking_02.03.00.*` next to the other two, so a 02.03.00-pinned config binds the Open Bamboo library with no config edit. The adaptive rename deliberately stays off that series: it can only reuse the current build for series that add fields, and 02.03.00 removes them. Libraries rebuilt from bamboo-network `85c2b52` on all three platforms.
 
 ## 0.2.41 - 2026-10-21
 
 ### Fixed
-- Fixed cloud print failing with HTTP 403 and no camera feed on OrcaSlicer builds that block the plugin from its own config file (report from an A1 on Windows 11, OrcaSlicer 2.5.0-alpha): when OrcaSlicer's plugin audit denies the installer all access to `obn.conf`, the `client_name` rewrite and the `log_to_file` default were skipped, so a stale `client_name = OpenBambooNetworking` made the cloud answer 403 on print registration and on the camera mint with no `obn.log` to diagnose it. The installer now applies `block_cloud`, `log_to_file` and `client_name` through the library in a single call that runs outside the audit hook, so prints work without any hand-editing of `obn.conf` and `obn.log` exists for the next report. A config file created fresh at install time now gets `log_to_file = 1`, matching what the installer writes when OrcaSlicer allows the file. Explicit user values are still never touched. Libraries rebuilt from open-bamboo-networking `85c2b52` on all three platforms.
+- Fixed cloud print failing with HTTP 403 and no camera feed on OrcaSlicer builds that block the plugin from its own config file (report from an A1 on Windows 11, OrcaSlicer 2.5.0-alpha): when OrcaSlicer's plugin audit denies the installer all access to `obn.conf`, the `client_name` rewrite and the `log_to_file` default were skipped, so a stale `client_name = OpenBambooNetworking` made the cloud answer 403 on print registration and on the camera mint with no `obn.log` to diagnose it. The installer now applies `block_cloud`, `log_to_file` and `client_name` through the library in a single call that runs outside the audit hook, so prints work without any hand-editing of `obn.conf` and `obn.log` exists for the next report. A config file created fresh at install time now gets `log_to_file = 1`, matching what the installer writes when OrcaSlicer allows the file. Explicit user values are still never touched. Libraries rebuilt from bamboo-network `85c2b52` on all three platforms.
 
 ## 0.2.40 - 2026-10-20
 
 ### Fixed
-- Fixed cloud print failing with error -3120 on H2D printers (issue #6 and the OrcaCloud comments): `POST /v1/user-service/my/task` answered HTTP 403 to the bearer-only request on every region, and the `mytask_pop = auto` default only attached the proof-of-possession header pair on the CN cloud. The plugin now retries that call once with the pair attached whenever the first attempt comes back 403, so H2D printers print without any config edit. Explicit `mytask_pop = 1` / `0` in `obn.conf` still win on the first attempt, and every printer that worked before sends the exact same first request. Libraries rebuilt from open-bamboo-networking `8979ec3` on all three platforms.
+- Fixed cloud print failing with error -3120 on H2D printers (issue #6 and the OrcaCloud comments): `POST /v1/user-service/my/task` answered HTTP 403 to the bearer-only request on every region, and the `mytask_pop = auto` default only attached the proof-of-possession header pair on the CN cloud. The plugin now retries that call once with the pair attached whenever the first attempt comes back 403, so H2D printers print without any config edit. Explicit `mytask_pop = 1` / `0` in `obn.conf` still win on the first attempt, and every printer that worked before sends the exact same first request. Libraries rebuilt from bamboo-network `8979ec3` on all three platforms.
 
 ## 0.2.39 - 2026-10-19
 
@@ -352,40 +352,40 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.33 - 2026-10-12
 
 ### Changed
-- Libraries rebuilt from open-bamboo-networking `da9d91f` on all three platforms, still at `02.08.04.99` / `02.08.01.99`.
+- Libraries rebuilt from bamboo-network `da9d91f` on all three platforms, still at `02.08.04.99` / `02.08.01.99`.
 
 ### Fixed
-- The platform identity is now automatic. When `obn.conf` carries no `cloud_os_type`, `bbl_headers()` reads the platform from the signing leaf itself (`platform_for_leaf_pem()`, windows for the `-eed1e0410000` leaf, linux for `-836763c70000`) and only reaches for the host OS when there is no certificate at all. Our embedded `client_auth_secret` is the Windows one, so `bambu_network_update_cert` fetches the Windows leaf on every OS, which means macOS and Linux clients now present `windows` on their own: the header that answered HTTP 403 on the ttcode mint and, with PoP attached, on `/my/task`. A hand placed linux chain keeps reporting linux, and an explicit `cloud_os_type` still beats both. From open-bamboo-networking `da9d91f`. New `test_platform_for_leaf_pem` (leaf mapping, unknown identity, two block chain) plus a planted `slicer_cert.pem` case in `test_cloud_platform_headers`; 33/33 green on the macOS CI run of that commit, and the same suite passes on a local Windows build.
+- The platform identity is now automatic. When `obn.conf` carries no `cloud_os_type`, `bbl_headers()` reads the platform from the signing leaf itself (`platform_for_leaf_pem()`, windows for the `-eed1e0410000` leaf, linux for `-836763c70000`) and only reaches for the host OS when there is no certificate at all. Our embedded `client_auth_secret` is the Windows one, so `bambu_network_update_cert` fetches the Windows leaf on every OS, which means macOS and Linux clients now present `windows` on their own: the header that answered HTTP 403 on the ttcode mint and, with PoP attached, on `/my/task`. A hand placed linux chain keeps reporting linux, and an explicit `cloud_os_type` still beats both. From bamboo-network `da9d91f`. New `test_platform_for_leaf_pem` (leaf mapping, unknown identity, two block chain) plus a planted `slicer_cert.pem` case in `test_cloud_platform_headers`; 33/33 green on the macOS CI run of that commit, and the same suite passes on a local Windows build.
 
 ## 0.2.32 - 2026-10-12
 
 ### Added
-- New opt-in `cloud_os_type` key in `obn.conf` (`windows` / `linux` / `macos`, case insensitive; absent, empty or unrecognized keeps the host OS). It sets `X-BBL-OS-Type` and `X-BBL-Agent-OS-Type` on every cloud REST call, so a client whose signing leaf belongs to another platform presents one consistent identity. The `client_auth_secret` embedded in `src/appcert_cipher.cpp` is the Windows one on every OS, so `bambu_network_update_cert` fetches the Windows leaf everywhere; on macOS and Linux that combination answered HTTP 403 on `POST /v1/iot-service/api/user/ttcode` (camera mint, verified through a loopback proxy: `macos` 403, `windows` 200) and on `POST /v1/user-service/my/task` whenever `mytask_pop` attached the proof-of-possession pair. `os_type()` and the LAN path are untouched, so Windows hosts and everything else keep their old behavior. From persano/open-bamboo-networking PR #5 (prateek), merged `a7ba1a3`; OrcaSlicer fork submodule bumped in `262a88953`.
+- New opt-in `cloud_os_type` key in `obn.conf` (`windows` / `linux` / `macos`, case insensitive; absent, empty or unrecognized keeps the host OS). It sets `X-BBL-OS-Type` and `X-BBL-Agent-OS-Type` on every cloud REST call, so a client whose signing leaf belongs to another platform presents one consistent identity. The `client_auth_secret` embedded in `src/appcert_cipher.cpp` is the Windows one on every OS, so `bambu_network_update_cert` fetches the Windows leaf everywhere; on macOS and Linux that combination answered HTTP 403 on `POST /v1/iot-service/api/user/ttcode` (camera mint, verified through a loopback proxy: `macos` 403, `windows` 200) and on `POST /v1/user-service/my/task` whenever `mytask_pop` attached the proof-of-possession pair. `os_type()` and the LAN path are untouched, so Windows hosts and everything else keep their old behavior. From persano/bamboo-network PR #5 (prateek), merged `a7ba1a3`; OrcaSlicer fork submodule bumped in `262a88953`.
 
 ### Changed
-- Libraries rebuilt from open-bamboo-networking `a7ba1a3` on all three platforms, still at `02.08.04.99` / `02.08.01.99`. The new `test_cloud_platform_headers` case (seven platform, normalization and fallback rows, asserted through `bbl_headers`) sits in the `if(OBN_BUILD_TESTS AND NOT WIN32)` block, so it is CI only; verified locally on Windows by temporarily opening that block, all rows pass, and reverting the temporary change leaves the tree untouched.
+- Libraries rebuilt from bamboo-network `a7ba1a3` on all three platforms, still at `02.08.04.99` / `02.08.01.99`. The new `test_cloud_platform_headers` case (seven platform, normalization and fallback rows, asserted through `bbl_headers`) sits in the `if(OBN_BUILD_TESTS AND NOT WIN32)` block, so it is CI only; verified locally on Windows by temporarily opening that block, all rows pass, and reverting the temporary change leaves the tree untouched.
 
 ## 0.2.31 - 2026-10-10
 
 ### Changed
 - Merged open-bamboo-networking master (`d8d8561`, `b974e97`, `293ce94`) into the fork: LAN print reconnect hang fix (upstream #120), cancel honored during the post-upload MQTT reconnect in `local_print`, and the new `auth_probe` action for the plugin runner. Full suite green on the merge commit (35/35 on Linux).
-- Libraries rebuilt from open-bamboo-networking `a73efa8` (the merge commit) on all three platforms, still at `02.08.04.99` / `02.08.01.99`.
+- Libraries rebuilt from bamboo-network `a73efa8` (the merge commit) on all three platforms, still at `02.08.04.99` / `02.08.01.99`.
 
 ## 0.2.30 - 2026-10-09
 
 ### Added
-- New `watch_upstream.yml` workflow in open-bamboo-networking: daily fetch of official OrcaSlicer's `src/slic3r/Utils/bambu_networking.hpp`, commit of the new snapshot under `.github/`, an issue with the diff on change, and a `build.yml` dispatch for the new latest series when its ABI snapshot directory exists (`build.yml` is dispatch-only, so nothing loops).
+- New `watch_upstream.yml` workflow in bamboo-network: daily fetch of official OrcaSlicer's `src/slic3r/Utils/bambu_networking.hpp`, commit of the new snapshot under `.github/`, an issue with the diff on change, and a `build.yml` dispatch for the new latest series when its ABI snapshot directory exists (`build.yml` is dispatch-only, so nothing loops).
 
 ### Changed
 - Adaptive install for future plug-in series. Official OrcaSlicer drops old rows from `AVAILABLE_NETWORK_VERSIONS`, so the next PR that adds a series (the `02.08.04` one in #16202 was the first) would again leave every shipped file undetectable. When `OrcaSlicer.conf` asks for a series this release does not ship, the installer now also writes `bambu_networking_<host_series>.*` from the `02.08.04` build and a one-line `reported_version` file next to `obn.conf`; the library's `bambu_network_get_version()` reads that file and answers with the host's series, so the slicer binds the file. The override is removed again when the configured series is one of the shipped ones, on uninstall and on restore stock, and the status page shows it. If a future official build changes the plug-in ABI instead of only the version row (struct field order, removed export), the same-day rebuild still comes from the upstream watch workflow below.
-- Libraries rebuilt from open-bamboo-networking `3aff180` (the `reported_version` override read) on all three platforms, still at `02.08.04.99` / `02.08.01.99`. New config-suite case covers valid/invalid override content plus the active-dir lookup; Windows runs the 13 core tests, Linux CI the extended suite, all green.
+- Libraries rebuilt from bamboo-network `3aff180` (the `reported_version` override read) on all three platforms, still at `02.08.04.99` / `02.08.01.99`. New config-suite case covers valid/invalid override content plus the active-dir lookup; Windows runs the 13 core tests, Linux CI the extended suite, all green.
 
 ## 0.2.29 - 2026-10-09
 
 ### Changed
 - `mytask_pop` now defaults to `auto`: the proof-of-possession pair attaches on the CN cloud with no config edit, keeping the historical bearer-only request elsewhere. This is what the reporter's A/B on the Chinese-cloud H2D showed (`mytask_pop = 1` printed, off reproduced the exact 403), so the promised default ships. Explicit `1` still forces the pair on for any region, explicit `0` forces it off including CN; `is_cn_region()` moved to the public config API to drive the switch. Note: an `obn.conf` created from the 0.2.27/0.2.28 template contains a literal `mytask_pop = 0`, which keeps its old explicit-off meaning - delete the line or set `mytask_pop = auto` to get the region default.
 - Merged open-bamboo-networking `73d923b..1f9e192`: upstream's configurable `filter_mqtt_hms_65543` (PR #99, default off there, default on in this fork as before) and PR #115 research corpus, plus `97b6192` (the `mytask_pop` auto switch). New `filter_mqtt_hms_65543` key in `obn.conf`.
-- Libraries rebuilt from open-bamboo-networking `97b6192`: Windows/Linux/macOS each ship the `02.08.04.99` and `02.08.01.99` builds. The installer harness covers the dual-series placement (both files from their own builds, wrong-series leftover removed, backup/restore/uninstall), and config/cloud-print suites cover `auto`/`0`/`1` parsing and the CN/global switch (extended suite runs in Linux CI; Windows runs the 13 core tests, all green).
+- Libraries rebuilt from bamboo-network `97b6192`: Windows/Linux/macOS each ship the `02.08.04.99` and `02.08.01.99` builds. The installer harness covers the dual-series placement (both files from their own builds, wrong-series leftover removed, backup/restore/uninstall), and config/cloud-print suites cover `auto`/`0`/`1` parsing and the CN/global switch (extended suite runs in Linux CI; Windows runs the 13 core tests, all green).
 
 ### Fixed
 - Official OrcaSlicer took PR #16202 (merged 2026-10-07, present in builds from `ee2c40ea`): `AVAILABLE_NETWORK_VERSIONS` now lists `02.08.04` as latest and dropped `02.08.01`, and the loader resolves `bambu_networking_02.08.04.*` with no unversioned fallback. On those builds 0.2.28 and older report "Bambu Network plug-in not detected" forever. One install now places both series: the `02.08.04.99` build as the unversioned `bambu_networking.*` and as `bambu_networking_02.08.04.*`, and the `02.08.01.99` build as `bambu_networking_02.08.01.*`, so post-#16202 hosts bind the new file and hosts whose whitelist predates #16202 keep binding `02.08.01` unchanged. Conflict cleanup keeps both series and still removes other `02.08.*` leftovers; the status page counts either build as Open Bamboo. Our OrcaSlicer fork synced the same change (`queue_plate_id`, `02.08.04` row, `02.08.01` dropped, the fork's `02.07.01` row and `.99` load-gate bypass kept) in `persano/OrcaSlicer` commit `1d852f9c9`.
@@ -397,7 +397,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - Takes upstream `2cfd2ba` (app_cert_list): the query now sends `"type":"app"` and checks the report's `result` - without `type` the firmware replies `result=FAIL` and no `cert_ids`, so the harvest was empty, and non-SUCCESS replies now warn in `obn.log` instead of being parsed silently.
 - Takes upstream TUTK research updates (`93d7d46`, `7243b88`) and the `plugin_runner --client-version` flag, combined with our `BambuStudio` `client_name` default. Drops `7243b88`'s `TutkSession.cpp` re-indent: whitespace-only (`diff -w` empty), it only mangled indentation.
 - Conflict resolution kept our superset: `rescue_cloud_project_file`, `seq_json_value` sequence handling, trailing-sibling signing, and the 84033543/65543 frame filters are unchanged; also removed a duplicate `rescue_cloud_liveview` declaration the upstream revert restored in `agent.hpp`.
-- Libraries rebuilt from open-bamboo-networking `38ac86a`, still at ABI `02.08.01.99`. `ctest` 13/13 passed (incl. `signing`, `plugin_symbols`, `state_persist`).
+- Libraries rebuilt from bamboo-network `38ac86a`, still at ABI `02.08.01.99`. `ctest` 13/13 passed (incl. `signing`, `plugin_symbols`, `state_persist`).
 
 ## 0.2.27 - 2026-10-08
 
@@ -406,13 +406,13 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - Covered by unit tests (flag off by default, flag on with no signing material attaches nothing, flag on with a matching key/cert attaches the HTTP `issuer:serial` form of the pair); the CN-cloud hardware case is still unverified and is what this build is released for.
 
 ### Changed
-- Libraries rebuilt from open-bamboo-networking `ce029b2`, still at ABI `02.08.01.99`.
+- Libraries rebuilt from bamboo-network `ce029b2`, still at ABI `02.08.01.99`.
 
 ## 0.2.26 - 2026-10-07
 
 ### Changed
 - `plugin_runner` now defaults to the same client name as the runtime so captures and probes reproduce plugin behavior.
-- Libraries rebuilt from open-bamboo-networking `8e3dfb2`, still at ABI `02.08.01.99`.
+- Libraries rebuilt from bamboo-network `8e3dfb2`, still at ABI `02.08.01.99`.
 
 ### Fixed
 - Cloud print and "local print with record" failed with HTTP 403 `The client does not have access rights to the content.` on every install that had not overridden `client_name`: the shipped default `OpenBambooNetworking` is rejected by `POST /v1/user-service/my/task`, which only accepts the stock client name `BambuStudio`, and the `/user/ttcode` camera mint has the same requirement. The default in `obn.conf` and the empty-config fallback are now `BambuStudio`, and `create_task` logs a warning naming the offending value instead of only failing against the server. Reported from a Chinese-cloud H2D where every other API answered 200. Existing configs keep their explicit line and need the one-line edit to `client_name = BambuStudio`.
@@ -424,7 +424,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 - New `executable_info` key in `obn.conf`: overrides the built-in BambuStudio attestation without a rebuild, for when Bambu rotates it and the built-in copy stops being accepted.
 
 ### Changed
-- All three libraries (Windows, Linux, macOS) rebuilt from open-bamboo-networking `6f85987` (the H2 fix itself is `d159fb9`), still at ABI `02.08.01.99`. The automatic app-certificate provisioning that 0.2.24 shipped Windows-only is now in the Linux and macOS libraries as well.
+- All three libraries (Windows, Linux, macOS) rebuilt from bamboo-network `6f85987` (the H2 fix itself is `d159fb9`), still at ABI `02.08.01.99`. The automatic app-certificate provisioning that 0.2.24 shipped Windows-only is now in the Linux and macOS libraries as well.
 
 ### Fixed
 - Fixed remote camera live view on H2-series printers: the `/user/ttcode` mint now sends the proof-of-possession header pair `x-bbl-app-certification-id` / `x-bbl-device-security-sign` together with a populated `X-BBL-Executable-info` attestation, which the cloud requires on those models (without them it answers 403 `{"code":8}` and the camera stays on "loading"). The proof-of-possession pair is only attached when `slicer_key.pem` actually belongs to `slicer_cert.pem`, and the match is re-checked on every mint, so a certificate fetch that finishes after startup can no longer disable it for the whole session.
@@ -433,7 +433,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.24 - 2026-10-03
 
 ### Changed
-- Windows library rebuilt from open-bamboo-networking `ebfd02c`, still at ABI `02.08.01.99`; the Linux and macOS libraries get this in their next rebuild. Credential cipher/fetch unit tests and a Windows end-to-end probe (fresh config directory to HTTP 200, certificate chain matching working Studio-extracted credentials) pass.
+- Windows library rebuilt from bamboo-network `ebfd02c`, still at ABI `02.08.01.99`; the Linux and macOS libraries get this in their next rebuild. Credential cipher/fetch unit tests and a Windows end-to-end probe (fresh config directory to HTTP 200, certificate chain matching working Studio-extracted credentials) pass.
 - The README FAQ now documents the automatic app-certificate provisioning (the OrcaCloud page description is maintained separately on the plugin page).
 
 ### Fixed
@@ -457,7 +457,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.21 - 2026-09-29
 
 ### Changed
-- Native libraries rebuilt on all three platforms from open-bamboo-networking `682f13d`, still at ABI `02.08.01.99`.
+- Native libraries rebuilt on all three platforms from bamboo-network `682f13d`, still at ABI `02.08.01.99`.
 
 ### Fixed
 - Restored client-side signed `liveview.prepare` (revert of upstream `8080cb9`, reported as ClusterM/open-bamboo-networking#112). The cloud-pushed `prepare` that replaced it is rejected with `err_code: 84033543` on secured firmware - reproduced 10/10 on a P1S at `01.10.00.00` with Option B credentials loaded - so `ipcam.tutk_server` never reaches `enable`, `wait_tutk_ready` times out, and the remote liveview dies in TUTK rendezvous. The plugin now publishes a signed `prepare` immediately after the ttcode mint, re-publishes a signed copy when the cloud's dispatch comes back rejected (`rescue_cloud_liveview`), and signs `liveview`/`prepare` frames again (`would_sign` / `signable_root_key`).
@@ -465,7 +465,7 @@ All notable changes to persano's Bamboo Network Plugin are documented in this fi
 ## 0.2.20 - 2026-09-28
 
 ### Changed
-- Native libraries rebuilt on all three platforms from open-bamboo-networking `7c64b28`, still at ABI `02.08.01.99`.
+- Native libraries rebuilt on all three platforms from bamboo-network `7c64b28`, still at ABI `02.08.01.99`.
 
 ### Fixed
 - Fixed remote camera liveview minting. `/v1/iot-service/api/user/ttcode` has been answering HTTP 403 `{"code":8}` since the native library refresh in 0.2.19, because the request carried the PoP header pair. Bisected against production one header group at a time: X-BBL headers only `200`, X-BBL plus `x-bbl-app-certification-id`/`x-bbl-device-security-sign` `403`, PoP alone `403`, neither `200`. The pair is no longer sent, restoring the mint every pre-0.2.19 build performed successfully (72 consecutive `200`s on this machine).

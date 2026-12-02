@@ -1,6 +1,6 @@
 persano's Bamboo Network Plugin connects your Bambu Lab printer to OrcaSlicer with full cloud print dispatch, remote camera liveview, and AMS slot sync, without requiring closed source vendor libraries or Developer Mode on the printer.
 
-This plugin is an ease-of-use installer for an unofficial fork of https://github.com/ClusterM/open-bamboo-networking, maintained by persano at https://github.com/persano/open-bamboo-networking. Most of what makes printers talk is that upstream project. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on https://github.com/persano/open-bambu-networking-plugin/issues and not on the upstream tracker. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates needed for cloud and LAN printing, which means this is not a clean-room implementation. If this plugin saves you time, donations to the upstream author are welcome at https://github.com/sponsors/ClusterM.
+This plugin is an ease-of-use installer for an unofficial fork of https://github.com/ClusterM/open-bamboo-networking, maintained by persano at https://github.com/persano/bamboo-network. Most of what makes printers talk is that upstream project. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on https://github.com/persano/bamboo-network-plugin/issues and not on the upstream tracker. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates needed for cloud and LAN printing, which means this is not a clean-room implementation. If this plugin saves you time, donations to the upstream author are welcome at https://github.com/sponsors/ClusterM.
 
 ![persano's Bamboo Network Plugin before installation](https://api.orcaslicer.com/api/v1/bundles/media/5882a3ef-d5f4-4a8a-9a5a-cd2c4c913bfb/content)
 
@@ -15,11 +15,11 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 
 ## Credits and licensing
 
-- The native networking library comes from [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), with patches from [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking). It is AGPL-3.0 licensed; the full license text ships inside this plugin package.
+- The native networking library comes from [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), with patches from [persano/bamboo-network](https://github.com/persano/bamboo-network). It is AGPL-3.0 licensed; the full license text ships inside this plugin package.
 
 ## Open source and privacy first
 
-- **Open source native libraries.** Bundles the AGPL-3.0 libraries built from open-bamboo-networking, with the fixes for cloud printing while Developer Mode is OFF, remote TUTK P2P camera liveview, and AMS slot sync. Not a clean-room implementation.
+- **Open source native libraries.** Bundles the AGPL-3.0 libraries built from bamboo-network, with the fixes for cloud printing while Developer Mode is OFF, remote TUTK P2P camera liveview, and AMS slot sync. Not a clean-room implementation.
 - **Local credentials stay local.** Your printer access codes, local keys, and authentication tokens stay stored on your computer.
 - **Safe one click restore.** A complete rollback button restores stock libraries or previous configurations at any time.
 
@@ -44,7 +44,7 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 
 6. On OrcaSlicer 2.5+, open **Edit -> Preferences -> Online** and tick **Enable Bambu Cloud** under **Cloud Providers**. Until it is ticked, the homepage shows no Bambu Cloud login section. It is a separate checkbox from **Enable Bambu network plug-in** at the bottom of the same page.
 
-![Enable Bambu Cloud under Preferences -> Online -> Cloud Providers](https://raw.githubusercontent.com/persano/open-bambu-networking-plugin/main/docs/enable_bambu_cloud.png)
+![Enable Bambu Cloud under Preferences -> Online -> Cloud Providers](https://raw.githubusercontent.com/persano/bamboo-network-plugin/main/docs/enable_bambu_cloud.png)
 
 7. Log into your **Bambu Cloud** account on the homepage (not just Orca Cloud).
 
@@ -52,7 +52,7 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 
 - **No Bambu Cloud login section on the homepage:** tick **Enable Bambu Cloud** in **Preferences -> Online -> Cloud Providers** (see the screenshot under "How to get started"). It is not the **Enable Bambu network plug-in** checkbox at the bottom of the same page, and on OrcaSlicer 2.5+ fresh installs the section stays hidden until this box is ticked.
 - **Do I need Bambu Studio or a slicer_key.pem?** No to both. The plugin is standalone and bundles its own libraries, no files to copy. Envelope signing is automated in memory, and since 0.2.24 the library fetches and refreshes the printer app certificate on its own. The bundled library does embed a Bambu Lab application client secret to fetch those certificates, so this is not a clean-room implementation.
-- **"MQTT Command verification failed" (HMS 0500-0500-0001-0007):** the printer rejected a signed command, usually a stale certificate. Update this plugin from OrcaCloud, run Install / Update once, restart, and send a test print. If it appeared right after a firmware update, Bambu's wiki points at Bambu Studio 01.10.02.64 or later, for this plugin just update to the latest version instead. If it persists, attach `open-bambu-networking.log` from the Bamboo Network tab.
+- **"MQTT Command verification failed" (HMS 0500-0500-0001-0007):** the printer rejected a signed command, usually a stale certificate. Update this plugin from OrcaCloud, run Install / Update once, restart, and send a test print. If it appeared right after a firmware update, Bambu's wiki points at Bambu Studio 01.10.02.64 or later, for this plugin just update to the latest version instead. If it persists, attach `obn.log` from the Bamboo Network tab.
 - **OrcaSlicer Developer Mode toggle:** only unhides experimental slicer settings, no effect on printer connectivity or firmware security.
 - **Failed to connect to printer / server:** check `block_cloud = 0` in `obn.conf` in your configuration folder (`%APPDATA%\OrcaSlicer\obn.conf` on Windows). The template ships `block_cloud = 1`, which blocks all cloud MQTT and makes the slicer report "Failed to connect"; the installer writes this key, add it by hand if you created the file yourself, then restart. Also log into Bambu Cloud. If your ISP restricts TLS on port 8883 try `lan_tls_skip_verify = 1`. For LAN discovery allow inbound UDP port 2021 and keep printer and PC on the same subnet.
 
@@ -60,7 +60,7 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 
 Hub comments are a poor place for files. Please open an issue on GitHub instead:
 
-https://github.com/persano/open-bambu-networking-plugin/issues
+https://github.com/persano/bamboo-network-plugin/issues
 
 Include: **plugin version** (Bamboo Network tab), **OrcaSlicer version** (Help -> About, full string with build hash), **operating system**, **printer and firmware** (printer screen, Settings -> General -> Version), **exact error** (dialog text, `err_code` or HMS code verbatim), and **steps to reproduce**, saying whether the job went through Bambu Cloud, LAN, or the SD card.
 
@@ -72,6 +72,6 @@ This is an independent community project, not affiliated with, endorsed by, or a
 
 Source code, issue tracking, and pre-compiled packages are available on GitHub:
 
-Plugin: https://github.com/persano/open-bambu-networking-plugin
-Native Core: https://github.com/persano/open-bamboo-networking
+Plugin: https://github.com/persano/bamboo-network-plugin
+Native Core: https://github.com/persano/bamboo-network
 Upstream project: https://github.com/ClusterM/open-bamboo-networking

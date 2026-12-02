@@ -6,9 +6,9 @@
 
 # persano's Bamboo Network Plugin for OrcaSlicer
 
-**Unofficial fork.** This plugin and the native library it bundles come from [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking), a fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking). It is not affiliated with, endorsed by, or supported by the upstream author. Report every problem here, on [this repository's issue tracker](https://github.com/persano/open-bambu-networking-plugin/issues), and not on the upstream tracker, so upstream stays for upstream.
+**Unofficial fork.** This plugin and the native library it bundles come from [persano/bamboo-network](https://github.com/persano/bamboo-network), a fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking). It is not affiliated with, endorsed by, or supported by the upstream author. Report every problem here, on [this repository's issue tracker](https://github.com/persano/bamboo-network-plugin/issues), and not on the upstream tracker, so upstream stays for upstream.
 
-[![Release](https://img.shields.io/badge/release-v0.2.58-blue.svg)](https://github.com/persano/open-bambu-networking-plugin/releases)
+[![Release](https://img.shields.io/badge/release-v0.2.72-blue.svg)](https://github.com/persano/bamboo-network-plugin/releases)
 [![License: GPL v3 (installer) / AGPL v3 (native libs)](https://img.shields.io/badge/License-GPLv3%20%2F%20AGPLv3-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
 [![OrcaCloud](https://img.shields.io/badge/OrcaCloud-Plugin%20Hub-teal.svg)](https://cloud.orcaslicer.com/app/plugins/shared-plugins/5d35283e-0378-474d-8d3a-6d8f718fddeb)
@@ -22,7 +22,7 @@
 
 ## Attribution
 
-This plugin is an ease-of-use installer for an unofficial fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), maintained by [persano (me)](https://github.com/persano) at [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking). Most of what makes printers talk is that upstream project, not this repository. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on [this repository's issue tracker](https://github.com/persano/open-bambu-networking-plugin/issues) instead of upstream. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates required for cloud/LAN mode, which is why the shipped binaries are not a clean-room implementation. Donations to the upstream author are welcome at [GitHub Sponsors](https://github.com/sponsors/ClusterM) or via the [upstream support section](https://github.com/ClusterM/open-bamboo-networking#support-the-developer-and-the-project).
+This plugin is an ease-of-use installer for an unofficial fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), maintained by [persano (me)](https://github.com/persano) at [persano/bamboo-network](https://github.com/persano/bamboo-network). Most of what makes printers talk is that upstream project, not this repository. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on [this repository's issue tracker](https://github.com/persano/bamboo-network-plugin/issues) instead of upstream. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates required for cloud/LAN mode, which is why the shipped binaries are not a clean-room implementation. Donations to the upstream author are welcome at [GitHub Sponsors](https://github.com/sponsors/ClusterM) or via the [upstream support section](https://github.com/ClusterM/open-bamboo-networking#support-the-developer-and-the-project).
 
 Licensing: this repository's installer code is GPL-3.0 ([LICENSE](LICENSE)). The bundled native binaries are AGPL-3.0 works from the projects above; the full AGPL text ships in this repository and inside every package as [LICENSE.AGPL](LICENSE.AGPL), and [NOTICE](NOTICE) records the exact source revision each binary is built from.
 
@@ -35,7 +35,7 @@ Without this library:
 - **Remote camera feeds do not work**: Camera streams from outside your home network require ThroughTek (TUTK) P2P negotiation, which standard open source builds lack.
 - **AMS multi-material slots desync**: Multi-color sliced plates can lose their filament mapping when sent over the cloud.
 
-Rather than trying to bundle closed source binaries into OrcaSlicer or asking people to copy DLLs by hand, this plugin packages the open source native binaries built from [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking), a fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), into OrcaSlicer's Python plugin system. It incorporates critical patches for cloud liveview remote camera streaming over TUTK P2P, AMS pushall slot sync, and certificate fallback. It gives you a dedicated management tab inside OrcaSlicer to set up or restore the library in 1 click.
+Rather than trying to bundle closed source binaries into OrcaSlicer or asking people to copy DLLs by hand, this plugin packages the open source native binaries built from [persano/bamboo-network](https://github.com/persano/bamboo-network), a fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), into OrcaSlicer's Python plugin system. It incorporates critical patches for cloud liveview remote camera streaming over TUTK P2P, AMS pushall slot sync, and certificate fallback. It gives you a dedicated management tab inside OrcaSlicer to set up or restore the library in 1 click.
 
 ---
 
@@ -43,7 +43,7 @@ Rather than trying to bundle closed source binaries into OrcaSlicer or asking pe
 
 While [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking) created the initial open source implementation, it lacked support for recent secure Bambu firmware with Developer Mode OFF, off-LAN camera streaming, and multi-color AMS slot synchronization.
 
-The native fixes that enable this plugin to function were developed by **persano (me)** in [`persano/open-bamboo-networking`](https://github.com/persano/open-bamboo-networking):
+The native fixes that enable this plugin to function were developed by **persano (me)** in [`persano/bamboo-network`](https://github.com/persano/bamboo-network):
 
 - **Cloud Printing Without Developer Mode**: Slicer RSA envelope signing and printer RSA PKCS#1 v1.5 field encryption (`url_enc`, `param_enc`), preventing printer rejection error `84033543` (`HMS 0500-0500-0001-0007`) on cloud dispatch.
 - **Off-LAN Remote Camera Liveview**: Signed `liveview.prepare` negotiation, `ttcode_enc` encryption, and ThroughTek (TUTK) P2P tunnel handshake for streaming camera feeds outside the local network.
@@ -76,7 +76,7 @@ The pre-compiled binaries distributed inside this plugin (`bambu_networking.dll`
 4. Restart OrcaSlicer.
 
 ### Method 2: Manual zip install
-1. Download `open_bambu_networking_plugin.zip` from the [Releases](https://github.com/persano/open-bambu-networking-plugin/releases/latest) page.
+1. Download `open_bambu_networking_plugin.zip` from the [Releases](https://github.com/persano/bamboo-network-plugin/releases/latest) page.
 2. Unpack the zip into your OrcaSlicer plugins folder:
    - **Windows**: `%APPDATA%\OrcaSlicer\orca_plugins\open_bambu_networking\`
    - **Linux**: `~/.config/OrcaSlicer/orca_plugins/open_bambu_networking/`
@@ -151,14 +151,14 @@ Printers we have no confirmation for: X1E. It is not known to be broken, it is s
 1. **Python plugin (`open_bambu_networking.py`)**:
    Uses `orca.pages` to display an embedded UI panel in OrcaSlicer through the `window.orca` bridge, and `orca.script` for background tasks.
 2. **Native library**:
-   Bundles the pre-compiled `open-bamboo-networking` binaries built from the [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking) fork (`bambu_networking.dll`, `libbambu_networking.so`, `libbambu_networking.dylib`). It implements OrcaSlicer's `BBLNetworkPlugin` C interface, incorporating custom fixes for ThroughTek TUTK P2P camera liveview, MQTT pushall on subscribe for AMS multi-color slot sync, and certificate store fallbacks.
+   Bundles the pre-compiled `bamboo-network` binaries built from the [persano/bamboo-network](https://github.com/persano/bamboo-network) fork (`bambu_networking.dll`, `libbambu_networking.so`, `libbambu_networking.dylib`). It implements OrcaSlicer's `BBLNetworkPlugin` C interface, incorporating custom fixes for ThroughTek TUTK P2P camera liveview, MQTT pushall on subscribe for AMS multi-color slot sync, and certificate store fallbacks.
 
 ---
 
 ## Credits and Architecture
 
 - **[ClusterM](https://github.com/ClusterM)** and contributors to [`open-bamboo-networking`](https://github.com/ClusterM/open-bamboo-networking) for creating the open source implementation this plugin is built on, including the `tools/extract_key_from_dump.py` extraction tooling. If this plugin saves you time, that is their work first: consider [sponsoring them](https://github.com/sponsors/ClusterM).
-- **[persano](https://github.com/persano) (me)** for developing the cloud liveview ThroughTek TUTK P2P camera streaming patches, AMS pushall sync fixes, certificate fallbacks, and the OrcaSlicer Python plugin integration in [`persano/open-bamboo-networking`](https://github.com/persano/open-bamboo-networking).
+- **[persano](https://github.com/persano) (me)** for developing the cloud liveview ThroughTek TUTK P2P camera streaming patches, AMS pushall sync fixes, certificate fallbacks, and the OrcaSlicer Python plugin integration in [`persano/bamboo-network`](https://github.com/persano/bamboo-network).
 - **[SoftFever](https://github.com/SoftFever)** and the OrcaSlicer team for building OrcaSlicer and the Python plugin framework.
 
 ---

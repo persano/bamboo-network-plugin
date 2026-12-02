@@ -12,7 +12,7 @@
 Installer and manager for persano's Bamboo Network Plugin library
 (`bambu_networking.dll` / `libbambu_networking.so`). The native library is an
 AGPL-3.0 work built mostly from ClusterM/open-bamboo-networking, with patches
-in persano/open-bamboo-networking (cloud printing with Developer Mode OFF,
+in persano/bamboo-network (cloud printing with Developer Mode OFF,
 off-LAN ThroughTek (TUTK) camera liveview, AMS slot sync). It embeds a Bambu
 Lab application client secret to auto-fetch the signing certificates, so it is
 not a clean-room implementation. See NOTICE and LICENSE.AGPL in the plugin
@@ -1040,7 +1040,7 @@ def do_export_report():
         "Bamboo Network diagnostic report\n"
         "=============================\n\n"
         "Attach this whole zip to a GitHub issue:\n"
-        "https://github.com/persano/open-bambu-networking-plugin/issues\n\n"
+        "https://github.com/persano/bamboo-network-plugin/issues\n\n"
         "Contents: obn.log (tail), slicer_cert.pem, slicer_crl.pem,\n"
         "obn.conf (if readable) and status.json. It does NOT contain\n"
         "slicer_key.pem, client_auth_secret.txt or printer keys.\n"
@@ -1081,7 +1081,7 @@ def do_export_report():
     if not added:
         return False, "Nothing to export yet: no log or certificate files found."
     return True, ("Report written to %s (includes %s). Attach it to "
-                  "https://github.com/persano/open-bambu-networking-plugin/issues"
+                  "https://github.com/persano/bamboo-network-plugin/issues"
                   % (zip_path, ", ".join(added)))
 
 _LOG_MANUAL_NOTE = (
