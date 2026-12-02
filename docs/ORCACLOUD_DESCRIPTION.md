@@ -2,7 +2,7 @@ persano's Bamboo Network Plugin connects your Bambu Lab printer to OrcaSlicer wi
 
 This plugin is an ease-of-use installer for an unofficial fork of https://github.com/ClusterM/open-bamboo-networking, maintained by persano at https://github.com/persano/bamboo-network. Most of what makes printers talk is that upstream project. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on https://github.com/persano/bamboo-network-plugin/issues and not on the upstream tracker. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates needed for cloud and LAN printing, which means this is not a clean-room implementation. If this plugin saves you time, donations to the upstream author are welcome at https://github.com/sponsors/ClusterM.
 
-![persano's Bamboo Network Plugin before installation](https://api.orcaslicer.com/api/v1/bundles/media/5882a3ef-d5f4-4a8a-9a5a-cd2c4c913bfb/content)
+![persano's Bamboo Network Plugin before installation](https://api.orcaslicer.com/api/v1/bundles/media/57d9d408-3f16-48de-bdf8-7e6cb44c343a/content)
 
 ## What it does
 
@@ -30,7 +30,7 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 - **OrcaSlicer versions:** v2.3.0+ (manual install only) and v2.5.0+ nightly builds (when plugin support was added).
 - **Before reporting "error code 7":** turn **OFF** "Use 3rd Party Print Host" in the printer settings, while it is on OrcaSlicer sends the job to that host instead of through this plugin and the send fails. If OrcaSlicer asks for a plug-in version like `v02.08.04.99` or reports the plug-in missing, click **Install / Update Bamboo Network Library** once more and restart.
 
-![persano's Bamboo Network Plugin installed](https://api.orcaslicer.com/api/v1/bundles/media/56b81240-7a2d-4aaf-b45e-853d360da535/content)
+![persano's Bamboo Network Plugin installed](https://api.orcaslicer.com/api/v1/bundles/media/587bb10e-27ba-4fe7-ab93-c5d648f994b4/content)
 
 ## How to get started
 
@@ -40,7 +40,7 @@ This plugin is an ease-of-use installer for an unofficial fork of https://github
 4. Restart OrcaSlicer.
 5. Open the OrcaSlicer menu (list icon, top left), choose **Plugins**, and **tick the checkbox** next to **persano's Bamboo Network Plugin**. If the box stays unticked the library never loads and nothing connects, this is the step people most often miss.
 
-![Tick the plugin checkbox: Plugins window -> persano's Bamboo Network Plugin](https://api.orcaslicer.com/api/v1/bundles/media/5bdca3e2-6e06-43ef-adb8-58f49aba7af5/content)
+![Tick the plugin checkbox: Plugins window -> persano's Bamboo Network Plugin](https://api.orcaslicer.com/api/v1/bundles/media/53081208-8384-41c1-b5f6-fdeea3e1ffc9/content)
 
 6. On OrcaSlicer 2.5+, open **Edit -> Preferences -> Online** and tick **Enable Bambu Cloud** under **Cloud Providers**. Until it is ticked, the homepage shows no Bambu Cloud login section. It is a separate checkbox from **Enable Bambu network plug-in** at the bottom of the same page.
 
