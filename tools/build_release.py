@@ -3,7 +3,7 @@ import zipfile
 import hashlib
 import base64
 
-VERSION = "0.2.72"
+VERSION = "0.2.73"
 DIST_INFO = f"open_bambu_networking-{VERSION}.dist-info"
 
 # The hub tab reads this header from the script, so it must match VERSION or
@@ -86,10 +86,15 @@ def build_wheel(whl_filename, platform_files):
     record_bytes = ("\n".join(record_lines) + "\n").encode("utf-8")
     files[f"{DIST_INFO}/RECORD"] = record_bytes
 
-    # Create zip file
+    # Create zip file. Every member gets a fixed timestamp so rebuilding the
+    # same source yields byte-identical wheels; writestr(arcname, data) stamps
+    # the current time and hashes differently on every run.
     with zipfile.ZipFile(whl_filename, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for arcname, data in files.items():
-            z.writestr(arcname, data)
+            info = zipfile.ZipInfo(arcname, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
 
     print(f"Built {whl_filename}: {os.path.getsize(whl_filename):,} bytes (RECORD entries: {len(record_lines)})")
 
