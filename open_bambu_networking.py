@@ -1247,8 +1247,6 @@ def elevated_copy(pairs, timeout_s=180):
     if not pairs or not sys.platform.startswith("win"):
         return [], "nothing to elevate"
     import base64
-    import ctypes
-    from ctypes import wintypes
 
     encoded = base64.b64encode(_elevated_copy_script(pairs).encode("utf-16-le")).decode("ascii")
     params = ("-NoProfile -NonInteractive -ExecutionPolicy Bypass "
@@ -1264,6 +1262,8 @@ def _elevated_copy_script(pairs):
         lines.append(
             "try {"
             f" $s = {s}; $d = {d};"
+            " $p = Split-Path -Parent $d;"
+            " if ($p -and -not (Test-Path -LiteralPath $p)) { New-Item -ItemType Directory -Path $p -Force | Out-Null };"
             " if ((Test-Path -LiteralPath $d) -and -not (Test-Path -LiteralPath ($d + '.bak'))) {"
             "  Copy-Item -LiteralPath $d -Destination ($d + '.bak') -Force };"
             " try { Copy-Item -LiteralPath $s -Destination $d -Force }"
@@ -1374,8 +1374,12 @@ def do_install():
         try:
             os.makedirs(pdir, exist_ok=True)
         except Exception as e:
-            failures.append((pdir, str(e)))
-            continue
+            if not (sys.platform.startswith("win") and is_permission_error(e)):
+                failures.append((pdir, str(e)))
+                continue
+            # A missing protected folder (fresh Program Files install) is created
+            # by the same elevated pass that writes the refused files below; the
+            # safe_copy calls ahead record the per-file errors if that is declined.
 
         # Every series file is written: OrcaSlicer binds `_02.08.04` on builds
         # whose whitelist has PR #16202, `_02.08.01` on older ones, `_02.03.00`
@@ -1499,7 +1503,7 @@ def do_install():
 
     if not installed_targets:
         detail = "; ".join(f"{t}: {e}" for t, e in failures[:3]) or "unknown error"
-        return False, f"Failed to install: {detail}"
+        return False, f"Failed to install: {detail}" + elevate_note
 
     cleanup_note = ""
     if conflicting_removed:
