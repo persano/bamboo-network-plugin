@@ -99,7 +99,7 @@ def build_wheel(whl_filename, platform_files):
     print(f"Built {whl_filename}: {os.path.getsize(whl_filename):,} bytes (RECORD entries: {len(record_lines)})")
 
 def build_zip():
-    zip_filename = "dist/open_bambu_networking_plugin.zip"
+    zip_filename = "dist/bamboo_network_plugin.zip"
     with zipfile.ZipFile(zip_filename, "w", compression=zipfile.ZIP_DEFLATED) as z:
         z.write("open_bambu_networking.py", "open_bambu_networking.py")
         if os.path.exists("assets/icon.png"):
@@ -139,26 +139,26 @@ if __name__ == "__main__":
     os.makedirs("dist", exist_ok=True)
 
     # 1. Windows x86_64
-    build_platform_wheel("dist/open_bambu_networking_win_x86_64.whl", "bin/win_x64")
+    build_platform_wheel("dist/bamboo_network_win_x86_64.whl", "bin/win_x64")
 
     # 1b. Windows arm64 (same bytes gate: os token win + arch arm64)
     if os.path.isdir("bin/win_arm64"):
-        build_platform_wheel("dist/open_bambu_networking_win_arm64.whl", "bin/win_arm64")
+        build_platform_wheel("dist/bamboo_network_win_arm64.whl", "bin/win_arm64")
 
     # 2. Linux x86_64
-    build_platform_wheel("dist/open_bambu_networking_linux_x86_64.whl", "bin/linux_x64")
+    build_platform_wheel("dist/bamboo_network_linux_x86_64.whl", "bin/linux_x64")
 
     # 2b. Linux arm64 (aarch64); OrcaCloud's filename gate accepts
     # linux_arm64 (arch token must match platform_architecture(), "arm64").
     if os.path.isdir("bin/linux_arm64"):
-        build_platform_wheel("dist/open_bambu_networking_linux_arm64.whl", "bin/linux_arm64")
+        build_platform_wheel("dist/bamboo_network_linux_arm64.whl", "bin/linux_arm64")
 
     # 3. macOS arm64
-    build_platform_wheel("dist/open_bambu_networking_macosx_arm64.whl", "bin/macos_arm64")
+    build_platform_wheel("dist/bamboo_network_macosx_arm64.whl", "bin/macos_arm64")
 
     # 3b. macOS Intel (x86_64)
     if os.path.isdir("bin/macos_x64"):
-        build_platform_wheel("dist/open_bambu_networking_macosx_x86_64.whl", "bin/macos_x64")
+        build_platform_wheel("dist/bamboo_network_macosx_x86_64.whl", "bin/macos_x64")
 
     # 4. Zip for manual installation
     build_zip()

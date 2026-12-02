@@ -22,7 +22,7 @@ libbambu_networking.dylib, BambuSource.*, liblive555.*, and their 02.09.01,
 
 Both are licensed under the GNU Affero General Public License v3 (AGPL-3.0).
 The full license text is in LICENSE.AGPL and is also shipped inside every
-wheel (dist-info/LICENSE.AGPL) and inside open_bambu_networking_plugin.zip.
+wheel (dist-info/LICENSE.AGPL) and inside bamboo_network_plugin.zip.
 The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 

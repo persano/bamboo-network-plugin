@@ -76,7 +76,7 @@ The pre-compiled binaries distributed inside this plugin (`bambu_networking.dll`
 4. Restart OrcaSlicer.
 
 ### Method 2: Manual zip install
-1. Download `open_bambu_networking_plugin.zip` from the [Releases](https://github.com/persano/bamboo-network-plugin/releases/latest) page.
+1. Download `bamboo_network_plugin.zip` from the [Releases](https://github.com/persano/bamboo-network-plugin/releases/latest) page.
 2. Unpack the zip into your OrcaSlicer plugins folder:
    - **Windows**: `%APPDATA%\OrcaSlicer\orca_plugins\open_bambu_networking\`
    - **Linux**: `~/.config/OrcaSlicer/orca_plugins/open_bambu_networking/`
