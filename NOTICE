@@ -1,6 +1,11 @@
 open-bambu-networking-plugin
 Copyright (C) 2026 persano
 
+persano's Bamboo Network Plugin is an unofficial fork of the upstream project
+below. It is not affiliated with, endorsed by or supported by the upstream
+author. Report every problem with this plugin or its bundled libraries at
+https://github.com/persano/open-bambu-networking-plugin/issues, not upstream.
+
 This repository's installer (open_bambu_networking.py, tools/, docs) is
 licensed under GNU GPL v3 (see LICENSE).
 
@@ -22,6 +27,12 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/open-bamboo-networking @ 3e23cc6 (2026-12-01, tag v0.2.72:
+  rename release - the fork now publishes as persano's Bamboo Network
+  Plugin, and its own version line starts here, so no version can be
+  read as an upstream release; also finishes the rename in the packaged
+  readme, both installers, the downloads page and the network plugin
+  description the slicer shows),
   persano/open-bamboo-networking @ 59d75ef (2026-12-01, tag v2.5.17:
   async CloudSession::start so cloud DNS/TCP/TLS resolution no longer
   blocks the slicer UI thread at startup (GitHub issue #35), plus a

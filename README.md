@@ -1,10 +1,12 @@
 <div align="center">
 
 <picture>
-  <img alt="Open Bamboo logo" src="resources/images/icon.png" width="128" height="128">
+  <img alt="Bamboo Network logo" src="resources/images/icon.png" width="128" height="128">
 </picture>
 
-# Open Bamboo Networking Plugin for OrcaSlicer
+# persano's Bamboo Network Plugin for OrcaSlicer
+
+**Unofficial fork.** This plugin and the native library it bundles come from [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking), a fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking). It is not affiliated with, endorsed by, or supported by the upstream author. Report every problem here, on [this repository's issue tracker](https://github.com/persano/open-bambu-networking-plugin/issues), and not on the upstream tracker, so upstream stays for upstream.
 
 [![Release](https://img.shields.io/badge/release-v0.2.58-blue.svg)](https://github.com/persano/open-bambu-networking-plugin/releases)
 [![License: GPL v3 (installer) / AGPL v3 (native libs)](https://img.shields.io/badge/License-GPLv3%20%2F%20AGPLv3-green.svg)](LICENSE)
@@ -20,7 +22,7 @@
 
 ## Attribution
 
-This plugin is an ease-of-use installer for a modified version of the masterful work from [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking). Most of what makes printers talk is that project, not this repository. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates required for cloud/LAN mode, which is why the shipped binaries are not a clean-room implementation. Donations to the upstream author are welcome at [GitHub Sponsors](https://github.com/sponsors/ClusterM) or via the [upstream support section](https://github.com/ClusterM/open-bamboo-networking#support-the-developer-and-the-project).
+This plugin is an ease-of-use installer for an unofficial fork of [ClusterM/open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking), maintained by [persano (me)](https://github.com/persano) at [persano/open-bamboo-networking](https://github.com/persano/open-bamboo-networking). Most of what makes printers talk is that upstream project, not this repository. The fork is not affiliated with, endorsed by, or supported by the upstream author, so report every problem you hit with this plugin or its bundled library on [this repository's issue tracker](https://github.com/persano/open-bambu-networking-plugin/issues) instead of upstream. The native library embeds a Bambu Lab application client secret so it can automatically fetch the signing certificates required for cloud/LAN mode, which is why the shipped binaries are not a clean-room implementation. Donations to the upstream author are welcome at [GitHub Sponsors](https://github.com/sponsors/ClusterM) or via the [upstream support section](https://github.com/ClusterM/open-bamboo-networking#support-the-developer-and-the-project).
 
 Licensing: this repository's installer code is GPL-3.0 ([LICENSE](LICENSE)). The bundled native binaries are AGPL-3.0 works from the projects above; the full AGPL text ships in this repository and inside every package as [LICENSE.AGPL](LICENSE.AGPL), and [NOTICE](NOTICE) records the exact source revision each binary is built from.
 
@@ -57,9 +59,9 @@ The pre-compiled binaries distributed inside this plugin (`bambu_networking.dll`
 - **Cloud print without developer mode**: Uses automatic key signing so you can send cloud prints normally.
 - **Remote camera liveview**: Streams live camera video when you are away from home via TUTK P2P tunnels.
 - **AMS slot sync**: Keeps multi-color filament slots mapped properly on cloud dispatch.
-- **In-slicer interface**: Adds an "Open Bamboo" tab right in OrcaSlicer with live library status and 1 click install or rollback.
+- **In-slicer interface**: Adds a "Bamboo Network" tab right in OrcaSlicer with live library status and 1 click install or rollback.
 - **Clean startup**: No security prompts or permission alerts when opening OrcaSlicer.
-- **Print readiness status**: The Open Bamboo tab shows whether the stored app certificate carries the full 3 certificate chain signed prints need, the last credential fetch result, the log level, and the plugin / OrcaSlicer versions, with a `Cert Chain Blocked` badge when a short chain is refused.
+- **Print readiness status**: The Bamboo Network tab shows whether the stored app certificate carries the full 3 certificate chain signed prints need, the last credential fetch result, the log level, and the plugin / OrcaSlicer versions, with a `Cert Chain Blocked` badge when a short chain is refused.
 - **One click bug report**: The **Export Report for GitHub** button writes `open-bamboo-report-<timestamp>.zip` to your desktop (obn.log tail, certificate files, config, status snapshot, no private keys), ready to attach to a GitHub issue.
 - **Cross platform**: Pre-compiled libraries included for Windows (x64 and arm64), Linux (x64 and arm64), and macOS (Apple Silicon arm64 and Intel x64).
 
@@ -70,7 +72,7 @@ The pre-compiled binaries distributed inside this plugin (`bambu_networking.dll`
 ### Method 1: OrcaCloud Plugin Hub (Recommended)
 1. Subscribe on the [OrcaCloud Plugin Page](https://cloud.orcaslicer.com/app/plugins/shared-plugins/5d35283e-0378-474d-8d3a-6d8f718fddeb).
 2. In OrcaSlicer, open **Help** -> **Plugins** (or **File** -> **Plugins**) and click **Refresh**.
-3. Enable **Open Bamboo Networking**.
+3. Enable **persano's Bamboo Network Plugin**.
 4. Restart OrcaSlicer.
 
 ### Method 2: Manual zip install
@@ -80,8 +82,8 @@ The pre-compiled binaries distributed inside this plugin (`bambu_networking.dll`
    - **Linux**: `~/.config/OrcaSlicer/orca_plugins/open_bambu_networking/`
    - **macOS**: `~/Library/Application Support/OrcaSlicer/orca_plugins/open_bambu_networking/`
 3. Launch OrcaSlicer.
-4. Click the new **Open Bamboo** tab in the top navigation bar.
-5. Click **Install / Update Open Bamboo Library**.
+4. Click the new **Bamboo Network** tab in the top navigation bar.
+5. Click **Install / Update Bamboo Network Library**.
 6. Restart OrcaSlicer.
 7. Log into your **Bambu Cloud** account (on OrcaSlicer 2.5+, be sure you log into **Bambu Cloud**, not only Orca Cloud).
 
@@ -115,7 +117,7 @@ Printers we have no confirmation for: X1E. It is not known to be broken, it is s
 
 ### Workarounds and settings to check
 - **Keep "Use 3rd Party Print Host" OFF** in the printer settings. When it is on, OrcaSlicer routes the job to that host instead of through the network plug-in: the send fails with **error code 7** while the camera and printer controls keep working (P2S report on the OrcaCloud page). Turning the setting off fixes it, no plugin change involved.
-- **OrcaSlicer must bind the plugin series it is configured for.** If OrcaSlicer reports the network plug-in as missing or asks for a version like `v02.08.04.99`, run **Install / Update Open Bamboo Library** once more and restart. The installer writes the series override itself; a stock or stale plug-in file left in place is what causes the loop.
+- **OrcaSlicer must bind the plugin series it is configured for.** If OrcaSlicer reports the network plug-in as missing or asks for a version like `v02.08.04.99`, run **Install / Update Bamboo Network Library** once more and restart. The installer writes the series override itself; a stock or stale plug-in file left in place is what causes the loop.
 - **Windows camera black (plugin 0.2.43 and older):** the camera filter was copied but not registered. Register it once with `regsvr32 "…\plugins\BambuSource.dll"`, or just update: since 0.2.44 the installer registers it automatically (per user, no administrator needed).
 
 ### Operating Systems
@@ -138,7 +140,7 @@ Printers we have no confirmation for: X1E. It is not known to be broken, it is s
 - **Do I need `slicer_key.pem`?** No. Cryptographic envelope signing and field encryption are fully automated in memory. You do not need to extract, generate, or place any `slicer_key.pem` file. The printer app certificate is provisioned the same way: since 0.2.24 the bundled library fetches `slicer_cert.pem` / `slicer_crl.pem` / `slicer_key.pem` itself when a secured printer is detected, refreshes them whenever Bambu rotates the certificate, and leaves hand-placed copies untouched.
 - **OrcaSlicer Developer Mode toggle:** The Developer mode toggle in OrcaSlicer preferences only unhides experimental slicing settings. It has no effect on printer connectivity or firmware security.
 - **Failed to connect to the printer / server:** First check `block_cloud = 0` in `obn.conf` (located at `%APPDATA%\OrcaSlicer\obn.conf` on Windows or `~/.config/OrcaSlicer/obn.conf` on Linux). The default `obn.conf` template ships `block_cloud = 1`, which blocks **all** cloud MQTT — if `obn.log` shows `bambu_network_connect_server: blocked by block_cloud` or `send_message: cloud fallback blocked`, the plugin has no path to the printer at all and the slicer reports "Failed to connect". The installer writes or updates this key automatically; if you created `obn.conf` by hand, add the line yourself and restart OrcaSlicer. Also ensure you are logged into Bambu Cloud. If the printer is on your LAN but never appears in `obn.log` as `ssdp: printer seen`, allow inbound UDP port 2021 for OrcaSlicer in your firewall and make sure the printer and PC share the same subnet (no guest/AP isolation or separate VLANs). If an ISP, firewall, or antivirus inspects or blocks TLS on port 8883, you can test bypassing TLS validation by setting `lan_tls_skip_verify = 1` in `obn.conf`. To generate diagnostic logs, add `log_level = debug` to `obn.conf` and inspect `obn.log` (the installer already enables `log_to_file = 1`, and the plugin's status page shows the exact `obn.log` path).
-- **Print fails with `err_code 84033547` on a secured printer:** The printer received the signed command but could not verify it against the app certificate it installed, because `slicer_cert.pem` holds only the leaf and not the full three certificate chain (leaf, intermediate, application root). Since 0.2.54 the library refuses to install a short chain and re fetches the credentials instead; the Print Readiness card in the Open Bamboo tab shows the chain state and the last fetch result. If it stays blocked, close OrcaSlicer, delete `slicer_cert.pem` from the config folder and start OrcaSlicer again, the next fetch restores the full chain. This is not a plugin version or network library problem.
+- **Print fails with `err_code 84033547` on a secured printer:** The printer received the signed command but could not verify it against the app certificate it installed, because `slicer_cert.pem` holds only the leaf and not the full three certificate chain (leaf, intermediate, application root). Since 0.2.54 the library refuses to install a short chain and re fetches the credentials instead; the Print Readiness card in the Bamboo Network tab shows the chain state and the last fetch result. If it stays blocked, close OrcaSlicer, delete `slicer_cert.pem` from the config folder and start OrcaSlicer again, the next fetch restores the full chain. This is not a plugin version or network library problem.
 - **Remote camera or cloud print fails with HTTP 403 on macOS or Linux:** Since 0.2.33 the plugin reports the platform of the signing certificate it holds, which is what Bambu's cloud compares, so this fixes itself on update. The signing certificate the bundled library fetches automatically is the Windows one on every operating system. If you placed your own `slicer_cert.pem` by hand and it is a Linux certificate, and the cloud still rejects the calls, set `cloud_os_type = linux` in `obn.conf`, restart OrcaSlicer and upload the print again. Windows hosts need no change, and LAN connections ignore this key.
 
 ---

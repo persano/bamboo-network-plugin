@@ -1,10 +1,10 @@
 {
   "capabilities": [
     {
-      "Open Bamboo": true
+      "Bamboo Network": true
     },
     {
-      "Open Bamboo Installer": true
+      "Bamboo Network Installer": true
     }
   ],
   "enabled": true,
@@ -17,5 +17,5 @@
     "network_socket": [],
     "process": []
   },
-  "plugin_name": "Open Bamboo Networking"
+  "plugin_name": "persano's Bamboo Network Plugin"
 }

@@ -1,5 +1,14 @@
 # Changelog
-All notable changes to Open Bamboo Networking are documented in this file.
+All notable changes to persano's Bamboo Network Plugin are documented in this file.
+
+## 0.2.72 - 2026-12-01
+
+### Changed
+- Synced bundled library fork: persano/open-bamboo-networking `3e23cc6` (tag `v0.2.72`) on top of the 0.2.71 pin `59d75ef`. Libraries rebuilt `3e23cc6` on all six platforms, four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+- The plugin and its bundled library are now called persano's Bamboo Network Plugin, and the tab is `Bamboo Network`. Nothing on the Hub listing, in the tab or in a log can be mistaken for ClusterM/open-bamboo-networking. The native log banner reads `Loaded persano's Bamboo Network plugin, version <version>, ABI <abi>`, so a log says whose build it came from (ClusterM's issue #40, OrcaSlicer/OrcaSlicer#18081).
+- The Hub listing, the README, both repository descriptions, the downloads page, the installer output and the `NOTICE` shipped in every wheel and zip now say this is an unofficial fork of ClusterM/open-bamboo-networking, not affiliated with, endorsed by or supported by the upstream author, and that every problem belongs on https://github.com/persano/open-bambu-networking-plugin/issues. Issues are enabled on the library fork too.
+- The library releases under its own version line, aligned with the plugin release that bundles it: `v2.5.17` became `v0.2.72`, so no version can be read as an upstream release.
+- The release package text is renamed with everything else: the generated `obn.conf` header comment, `readme.txt`, the downloads page and the `network_plugins.json` description the slicer reads for the bundled library. Both installers and the downloads page point at this fork and name upstream as not the maintainer of this build.
 
 ## 0.2.71 - 2026-12-01
 
