@@ -27,6 +27,10 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/bamboo-network @ 778881f (2026-12-04, tag v0.2.76:
+  release CI embeds the client_auth_secret at build time from a private
+  Actions secret again, fixing app-cert fetch on fresh installs after the
+  2026-12-02 scrub left 0.2.74 / 0.2.75 with no secret source),
   persano/bamboo-network @ 40bdaf2 (2026-12-02, tag v0.2.74:
   vendor client_auth_secret scrubbed from every build, display-only
   layer_num / total_layer_num on the queue job object, plus the
