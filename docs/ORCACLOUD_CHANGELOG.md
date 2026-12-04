@@ -1,3 +1,11 @@
+## 0.2.77 - 2026-12-04
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `b4050dd` (tag `v0.2.77`) on all six platforms and four series (default 02.08.04, 02.09.02, 02.09.01, 02.08.01). Releases from 0.2.77 on no longer bundle the older series 02.03.00 through 02.07.01: if your slicer pins one of those, keep a plugin release that bundled it (0.2.76 and earlier) or update the slicer, and the old builds stay available under past GitHub releases.
+
+### Fixed
+- Cloud print failed instantly with `{"result":"FAIL","reason":"ERROR STATE"}` on printers whose firmware reads only cleartext task URLs (X1 series on firmware 01.08.02) whenever the PoP certificate pair was attached, because the cloud encrypts the task URL when the pair is present (issue #23). The default `mytask_pop` now follows the printer's harvested mode, so secured printers get the pair and unsecured ones do not; an explicit `mytask_pop = 1` or `0` in obn.conf still wins, and accounts that require the pair still get it through the 403 retry.
+
 ## 0.2.76 - 2026-12-04
 
 ### Changed

@@ -132,6 +132,8 @@ Printers we have no confirmation for: X1E. It is not known to be broken, it is s
 - OrcaSlicer v2.5.0 and newer (beta included) - plugin support was added in 2.5.0
 - OrcaSlicer v2.3.0+ - manual install only
 
+**Plugin releases from 0.2.77 on ship libraries for the ABI series 02.08.01, 02.08.04, 02.09.01 and 02.09.02 only.** Newer OrcaSlicer / Bambu Studio versions load these directly. If your slicer pins an older series (`02.03.00` up to `02.07.01`), keep a plugin release that bundled it (0.2.76 and earlier), or update the slicer: the plugin now follows the supported slicer versions only, and older builds stay available under past GitHub releases.
+
 ---
 
 ## FAQ & Troubleshooting

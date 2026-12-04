@@ -11,8 +11,8 @@ licensed under GNU GPL v3 (see LICENSE).
 
 The precompiled native libraries shipped in bin/ and inside the wheels and
 plugin zip (bambu_networking.dll / libbambu_networking.so /
-libbambu_networking.dylib, BambuSource.*, liblive555.*, and their 02.09.01,
-02.08.01 and 02.03.00 variants) are NOT written by the author of this plugin. They are built from:
+libbambu_networking.dylib, BambuSource.*, liblive555.*, and their 02.09.02,
+02.09.01 and 02.08.01 variants) are NOT written by the author of this plugin. They are built from:
 
   Upstream project:  https://github.com/ClusterM/open-bamboo-networking
                      Copyright (C) 2026 Alexey Cluster and contributors
@@ -27,6 +27,10 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/bamboo-network @ b4050dd (2026-12-04, tag v0.2.77:
+  per-printer mytask_pop gate - the default mytask_pop follows the
+  printer's harvested mode, so secured printers get the PoP certificate
+  pair and cleartext-url firmware does not (plugin issue #23)),
   persano/bamboo-network @ 778881f (2026-12-04, tag v0.2.76:
   release CI embeds the client_auth_secret at build time from a private
   Actions secret again, fixing app-cert fetch on fresh installs after the
