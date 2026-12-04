@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.76 - 2026-12-04
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `778881f` (tag `v0.2.76`) on all six platforms and four series (default 02.08.04, 02.09.01, 02.08.01, 02.03.00).
+
+### Fixed
+- Fresh installs could never fetch the app certificate. The 0.2.74 and 0.2.75 libraries shipped with no `client_auth_secret` source at all, so `app-cert fetch failed: client_auth_secret missing or wrong length` repeated every minute, signed print commands were rejected by the printer (err_code 84033543, HMS 0500-0500-0001-0007) and the send dialog appeared to succeed while nothing printed. The release pipeline now injects the secret at build time from a private CI secret: the source tree stays clean and fresh installs work again. Installs that already had certificate material were unaffected.
+
 ## 0.2.75 - 2026-12-02
 
 ### Added
