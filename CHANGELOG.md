@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.79 - 2026-12-08
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `513ac06` (tag `v0.2.79`) on all six platforms and four series (default 02.08.04, 02.09.02, 02.09.01, 02.08.01).
+
+### Fixed
+- Plugin 0.2.78 hung the print thread of every cloud print: the task stash taken right after registering the print resolved the cloud region while already holding the agent mutex, and that getter locks the same non-recursive mutex. The thread never returned, the queue line never logged, and the issue #50 proof of possession retry always saw no kept parameters and skipped, so printers that reject an unsigned dispatch stayed broken. The region is now resolved before the lock is taken (issue #50).
+
 ## 0.2.78 - 2026-12-08
 
 ### Changed
