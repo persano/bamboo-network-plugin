@@ -27,6 +27,11 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/bamboo-network @ 513ac06 (2026-12-08, tag v0.2.79:
+  deadlock fix for the issue #50 PoP retry - the create-time task stash
+  resolved the cloud region while holding the agent mutex and that
+  getter locks the same non-recursive mutex, which hung every cloud
+  print thread in 0.2.78),
   persano/bamboo-network @ 417ce96 (2026-12-08, tag v0.2.78:
   escalate a dead local rescue to a pair-carrying task retry - when the
   printer refuses the plugin's signed rescue with err_code 84033547 the
