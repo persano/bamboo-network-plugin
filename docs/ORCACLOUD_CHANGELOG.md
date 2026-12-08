@@ -1,3 +1,11 @@
+## 0.2.78 - 2026-12-08
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `417ce96` (tag `v0.2.78`) on all six platforms and four series (default 02.08.04, 02.09.02, 02.09.01, 02.08.01).
+
+### Fixed
+- Cloud prints silently never started on printers that reject an unsigned task dispatch, for example an A1 mini on firmware 01.09.00.00 (issue #50). Since 0.2.77 such a printer answered the plain URL dispatch with err_code 84033543, the plugin's own signed rescue was refused again with err_code 84033547 and the job died without any message. When the signed rescue is refused this way, the plugin now recreates the cloud task with the proof of possession pair attached, the dispatch form that firmware accepted before the 0.2.77 gate; `mytask_pop = 1` in obn.conf stays available as the manual workaround.
+
 ## 0.2.77 - 2026-12-04
 
 ### Changed
