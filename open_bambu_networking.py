@@ -219,6 +219,14 @@ def get_bundled_secondary_path():
     """
     return get_bundled_series_path(SECONDARY_SERIES)
 
+def bundled_series_path(series):
+    """Bundled build a slicer pinned to `series` would bind, or "" when this
+    release ships none. INSTALL_SERIES is the unversioned primary file."""
+    if not series:
+        return ""
+    path = get_bundled_plugin_path() if series == INSTALL_SERIES else get_bundled_series_path(series)
+    return path if path and os.path.exists(path) else ""
+
 def get_sidecar_names():
     """Companion modules OrcaSlicer loads next to the network library.
 
@@ -433,6 +441,21 @@ def config_warning(conf):
                 f"({', '.join(SUPPORTED_SERIES)}). Install once to let the slicer "
                 "re-point the configuration, or set \"Network plug-in version\" under "
                 "Preferences > Online to the 02.08.xx (Latest) entry and restart."
+            )
+        # A whitelisted series this release no longer ships (02.03.00 through
+        # 02.07.01 were cut in 0.2.77): SUPPORTED_SERIES membership alone stays
+        # silent here, and the slicer binds Bambu's own stock build for the
+        # pinned series instead - it answers 403 on the camera mint and shows
+        # the LAN Only Mode / Developer mode dialog (issue #53).
+        if wanted in SUPPORTED_SERIES and not bundled_series_path(wanted):
+            return (
+                f"OrcaSlicer is configured for network plug-in {conf['network_plugin_version']}, "
+                "which this Bamboo Network release no longer ships, so the slicer loads Bambu's "
+                "official stock library instead: the camera fails with [1:403] and sending a "
+                "print asks for LAN Only Mode and Developer mode. Open Preferences > Online, set "
+                "\"Network plug-in version\" to the 02.08.xx (Latest) entry and restart; if your "
+                "OrcaSlicer lists no 02.08.xx entry, install Bamboo Network 0.2.76, which still "
+                "shipped this series."
             )
     return ""
 
@@ -1511,18 +1534,29 @@ def do_install():
 
     conf_note = ""
     _conf = read_slicer_config()
+    pinned = series_of(_conf["network_plugin_version"])
     if _conf["installed_networking"] is False:
         conf_note = (
             " OrcaSlicer still has the network plug-in disabled, so it will keep reporting it "
             "missing: open Preferences > Online and tick \"Enable Bambu network plug-in\", "
             "then restart."
         )
-    elif series_of(_conf["network_plugin_version"]) == LEGACY_SERIES:
+    elif pinned == LEGACY_SERIES:
         conf_note = (
             f" OrcaSlicer is set to the legacy network plug-in version "
             f"({_conf['network_plugin_version']}), so it will not load this library: open "
             "Preferences > Online, set \"Network plug-in version\" to the 02.08.xx (Latest) "
             "entry, then restart."
+        )
+    elif pinned in SUPPORTED_SERIES and not bundled_series_path(pinned):
+        # Same gap as config_warning(): the install cannot provide the pinned
+        # series, so the slicer keeps binding the stock library for it (issue #53).
+        conf_note = (
+            f" OrcaSlicer is pinned to network plug-in {_conf['network_plugin_version']}, "
+            "which this release no longer ships, so it keeps loading Bambu's official stock "
+            "library (camera fails with [1:403], sending a print asks for LAN Only Mode and "
+            "Developer mode): open Preferences > Online, set \"Network plug-in version\" to "
+            "the 02.08.xx (Latest) entry, then restart."
         )
 
     fixes = ensure_conf_fixes_notes()
