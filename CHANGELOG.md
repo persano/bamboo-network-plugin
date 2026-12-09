@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.80 - 2026-12-09
+
+### Fixed
+- The status page, the Export Report and the install result stayed green when OrcaSlicer was pinned to a network plug-in series this release no longer ships (02.03.00 through 02.07.01, cut in 0.2.77): the slicer then silently binds Bambu's own stock library for that series instead, which answers 403 on the camera token mint (camera error [1:403]), shows the LAN Only Mode and Developer mode dialog and leaves printer control unavailable. The pinned series is now checked against what the release actually ships and the warning names the fix: set Preferences > Online > Network plug-in version to 02.08.xx (Latest), or install release 0.2.76 (issue #53).
+
 ## 0.2.79 - 2026-12-08
 
 ### Changed
