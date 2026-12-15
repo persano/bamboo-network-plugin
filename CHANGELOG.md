@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to persano's Bamboo Network Plugin are documented in this file.
 
+## 0.2.81 - 2026-12-14
+
+### Fixed
+- Install failed on Windows on ARM with `Bundled Bamboo Network library not found at ...\bin\win_arm64\bambu_networking.dll` (issue #56): OrcaSlicer asks the hub for the wheel by its compile-time build arch, so a 64-bit OrcaSlicer receives `bamboo_network_win_x86_64.whl`, which ships `bin/win_x64/` only, while the installer derived the directory from `platform.machine()` and looked for the arm64 one. The installer now uses the arch-matched directory when the wheel ships it and otherwise installs the directory that wheel actually arrived with, which also lets the native `obn_read_text_file` and `obn_ensure_conf_fixes` calls load on those hosts instead of silently falling back to the Python-only paths.
+
 ## 0.2.80 - 2026-12-09
 
 ### Fixed
