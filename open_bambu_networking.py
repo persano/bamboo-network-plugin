@@ -191,14 +191,32 @@ def get_platform_bin_dir():
 
 def get_bundled_plugin_path():
     plugin_root = os.path.dirname(os.path.abspath(__file__))
-    bin_dir = get_platform_bin_dir()
     if sys.platform.startswith("win"):
-        return os.path.join(plugin_root, "bin", bin_dir, "bambu_networking.dll")
+        lib_name = "bambu_networking.dll"
     elif sys.platform.startswith("linux"):
-        return os.path.join(plugin_root, "bin", bin_dir, "libbambu_networking.so")
+        lib_name = "libbambu_networking.so"
     elif sys.platform == "darwin":
-        return os.path.join(plugin_root, "bin", bin_dir, "libbambu_networking.dylib")
-    return ""
+        lib_name = "libbambu_networking.dylib"
+    else:
+        return ""
+    path = os.path.join(plugin_root, "bin", get_platform_bin_dir(), lib_name)
+    if os.path.exists(path):
+        return path
+    # The wheel arrives chosen by OrcaSlicer from its compile-time build arch
+    # (`platform_architecture()`), while platform.machine() reports the native
+    # CPU: Windows on ARM therefore gets the x64 wheel and bin/win_arm64 is
+    # absent (issue #56). Every wheel ships exactly one bin/<os>_<arch> dir, so
+    # install what actually arrived instead of failing on the missing one.
+    bin_root = os.path.join(plugin_root, "bin")
+    try:
+        entries = sorted(os.listdir(bin_root))
+    except OSError:
+        return path
+    for entry in entries:
+        candidate = os.path.join(bin_root, entry, lib_name)
+        if os.path.exists(candidate):
+            return candidate
+    return path
 
 def get_bundled_series_path(series):
     """The bundled build for one series, or "" when the wheel ships none."""
