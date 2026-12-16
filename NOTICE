@@ -27,6 +27,13 @@ The AGPL-3.0 license, not the GPL-3.0 license, governs these binaries and
 any work derived from them.
 
 Source revision the shipped binaries were built from:
+  persano/bamboo-network @ 7a75d1c (2026-12-15, tag v0.2.80:
+  dispatch-shape negotiation - a cloud task the printer refuses
+  (err_code 84033544/84033545/84033547 after our signed rescue, or a
+  result: FAIL frame on the dispatch) is retried once in the other
+  dispatch shape, with or without the proof of possession pair; also
+  rebases onto upstream ClusterM master and fixes the MSVC C2026
+  obn.conf template build),
   persano/bamboo-network @ 513ac06 (2026-12-08, tag v0.2.79:
   deadlock fix for the issue #50 PoP retry - the create-time task stash
   resolved the cloud region while holding the agent mutex and that

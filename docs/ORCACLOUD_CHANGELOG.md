@@ -1,3 +1,11 @@
+## 0.2.82 - 2026-12-15
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `7a75d1c` (tag `v0.2.80`) on all six platforms and four series (default 02.08.04, 02.09.02, 02.09.01, 02.08.01). The library picked up the rebase onto upstream `ClusterM/open-bamboo-networking` master (v2.4.1 era): fixes for LAN print reconnect hangs, the camera TUTK restart window and cover fetching from the uploaded 3MF, plus the `slim_cloud` and `cloud_print = cloud_for_makerworld_only` modes and OpenSSL 4.0 build support.
+
+### Fixed
+- Cloud prints could still die silently when the printer refused the dispatch: a task rejected with err_code 84033544, 84033545 or 84033547 after the plugin's own signed rescue, or a `{"result":"FAIL","reason":"ERROR STATE"}` report on the dispatch itself, ended the job with no recovery (issues #23 and #50 class, seen on a P1S on firmware 01.10.00.18). The dispatch shape is now negotiated: a refused task earns exactly one retry in the other shape - a refused cleartext dispatch is retried with the proof of possession pair, a refused pair-carrying dispatch without it - and an explicit `mytask_pop = 0/1` in obn.conf is never overridden.
+
 ## 0.2.81 - 2026-12-14
 
 ### Fixed
