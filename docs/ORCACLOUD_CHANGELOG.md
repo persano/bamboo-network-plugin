@@ -1,3 +1,11 @@
+## 0.2.83 - 2026-12-26
+
+### Changed
+- Bundled libraries rebuilt from `persano/bamboo-network` `fae4e9b` (tag `v0.2.81`) on all six platforms and four series (default 02.08.04, 02.09.02, 02.09.01, 02.08.01).
+
+### Fixed
+- Sending one print to several printers with OrcaSlicer's multi-device send printed on only one printer, while the others stayed stuck with HMS 0500-0500-0001-0007 after their task dispatches were rejected (issue #62). The plugin kept the create-time parameters of pending cloud tasks in a single slot, so concurrent sends overwrote each other and only the last task could be retried in the other dispatch shape after a signed rescue returned error 84033547. Pending task parameters are now kept per task id, so every printer in the batch gets its own retry.
+
 ## 0.2.82 - 2026-12-15
 
 ### Changed
